@@ -19,7 +19,10 @@ RUN npm run build
 
 FROM nginx:stable-alpine AS runtime
 
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+ARG NGINX_CONFIG_FILE=nginx.conf
+ENV NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1 \
+    NGINX_ENVSUBST_FILTER="^(BACKEND_UPSTREAM|NGINX_LOCAL_RESOLVERS)$"
+COPY ${NGINX_CONFIG_FILE} /etc/nginx/templates/default.conf.template
 COPY --from=builder /app/dist /usr/share/nginx/html
 
 EXPOSE 80

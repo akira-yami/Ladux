@@ -1,0 +1,9 @@
+**
+!backend/
+!backend/Dockerfile.railway
+!backend/pom.xml
+!backend/src/
+!backend/src/**
+!backend/railway-entrypoint.sh
+!uploads/
+!uploads/**
