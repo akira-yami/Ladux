@@ -25,6 +25,7 @@ public class ProviderCaptchaService implements CaptchaService {
 
     private final RestClient restClient;
     private final boolean enabled;
+    private final boolean denyAll;
     private final String secret;
     private final String expectedHostname;
     private final String expectedAction;
@@ -32,6 +33,7 @@ public class ProviderCaptchaService implements CaptchaService {
     public ProviderCaptchaService(
             RestClient.Builder restClientBuilder,
             @Value("${app.captcha.enabled:true}") boolean enabled,
+            @Value("${app.captcha.deny-all:false}") boolean denyAll,
             @Value("${app.captcha.verify-url:https://www.google.com/recaptcha/api/siteverify}") String verifyUrl,
             @Value("${app.captcha.secret:}") String secret,
             @Value("${app.captcha.expected-hostname:}") String expectedHostname,
@@ -42,6 +44,7 @@ public class ProviderCaptchaService implements CaptchaService {
         factory.setReadTimeout(10000);
         this.restClient = restClientBuilder.baseUrl(verifyUrl).requestFactory(factory).build();
         this.enabled = enabled;
+        this.denyAll = denyAll;
         this.secret = secret;
         this.expectedHostname = expectedHostname;
         this.expectedAction = expectedAction;
@@ -49,6 +52,9 @@ public class ProviderCaptchaService implements CaptchaService {
 
     @Override
     public void verify(String captchaToken, String clientIp) {
+        if (denyAll) {
+            throw denied();
+        }
         if (!enabled) {
             return;
         }

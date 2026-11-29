@@ -24,7 +24,9 @@ public class ProductionConfig implements InitializingBean {
         } catch (IllegalArgumentException ex) { fail("Production JWT secret must be Base64 encoded"); }
         for (String key : new String[]{"app.auth.cookie.secure", "app.auth.device-cookie.secure", "app.captcha.enabled"})
             if (!environment.getProperty(key, Boolean.class, false)) fail(key + " must be true in production");
-        required("app.captcha.secret");
+        if (!environment.getProperty("app.captcha.deny-all", Boolean.class, false)) {
+            required("app.captcha.secret");
+        }
         required("app.captcha.expected-hostname");
         for (String key : new String[]{"app.oauth2.success-redirect", "app.oauth2.failure-redirect",
                 "payment.vnpay.pay-url", "payment.vnpay.return-url", "payment.vnpay.query-url", "payment.vnpay.refund-url"}) {
