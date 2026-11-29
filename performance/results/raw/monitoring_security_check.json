@@ -1,0 +1,24 @@
+{
+  "unauth_prometheus_status": 401,
+  "unauth_health_status": 503,
+  "unauth_health_body": {
+    "groups": [
+      "liveness",
+      "readiness"
+    ],
+    "status": "DOWN"
+  },
+  "admin_auth_prometheus_status": 200,
+  "prometheus_sample_lines": [
+    "# HELP application_ready_time_seconds Time taken for the application to be ready to service requests",
+    "# TYPE application_ready_time_seconds gauge",
+    "application_ready_time_seconds{main_application_class=\"org.akira.ladux.LaduxApplication\"} 24.851",
+    "# HELP application_started_time_seconds Time taken to start the application",
+    "# TYPE application_started_time_seconds gauge",
+    "application_started_time_seconds{main_application_class=\"org.akira.ladux.LaduxApplication\"} 24.672",
+    "# HELP cache_gets_total The number of times cache lookup methods have returned a cached (hit) or uncached (newly loaded or null) value (miss).",
+    "# TYPE cache_gets_total counter",
+    "cache_gets_total{cache=\"authUsers\",cache_manager=\"cacheManager\",name=\"authUsers\",result=\"hit\"} 0.0",
+    "cache_gets_total{cache=\"authUsers\",cache_manager=\"cacheManager\",name=\"authUsers\",result=\"miss\"} 0.0"
+  ]
+}

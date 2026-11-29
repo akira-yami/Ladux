@@ -1,6 +1,7 @@
 package org.akira.ladux.shared.config;
 
 import java.time.Duration;
+import java.util.Map;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
@@ -16,9 +17,19 @@ public class RedisCacheConfig {
     RedisCacheManager cacheManager(RedisConnectionFactory connection,
             @Value("${spring.cache.redis.key-prefix:ladux:modules:v2:}") String prefix,
             @Value("${spring.cache.redis.time-to-live:600000}") long ttlMillis) {
-        return RedisCacheManager.builder(connection).transactionAware()
-                .cacheDefaults(RedisCacheConfiguration.defaultCacheConfig()
-                        .computePrefixWith(name -> prefix + name + "::")
-                        .entryTtl(Duration.ofMillis(ttlMillis)).disableCachingNullValues()).build();
+        RedisCacheConfiguration defaults = RedisCacheConfiguration.defaultCacheConfig()
+                .computePrefixWith(name -> prefix + name + "::")
+                .entryTtl(Duration.ofMillis(ttlMillis))
+                .disableCachingNullValues();
+        Map<String, RedisCacheConfiguration> perCache = Map.of(
+                "authUsers", defaults.entryTtl(Duration.ofSeconds(120)),
+                "discovery", defaults.entryTtl(Duration.ofSeconds(60)),
+                "smartfit", defaults.entryTtl(Duration.ofSeconds(120))
+        );
+        return RedisCacheManager.builder(connection)
+                .transactionAware()
+                .cacheDefaults(defaults)
+                .withInitialCacheConfigurations(perCache)
+                .build();
     }
 }

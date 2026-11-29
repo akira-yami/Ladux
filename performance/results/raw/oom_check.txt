@@ -1,0 +1,6 @@
+﻿/ladux-perf-app-1: OOMKilled=false ExitCode=0 RestartCount=0
+/ladux-perf-postgres-1: OOMKilled=false ExitCode=0 RestartCount=0
+/ladux-perf-redis-1: OOMKilled=false ExitCode=0 RestartCount=0
+/ladux-perf-frontend-1: OOMKilled=false ExitCode=0 RestartCount=0
+/ladux-perf-prometheus-1: OOMKilled=false ExitCode=0 RestartCount=0
+/ladux-perf-grafana-1: OOMKilled=false ExitCode=0 RestartCount=0

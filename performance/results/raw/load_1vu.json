@@ -1,0 +1,746 @@
+{
+  "root_group": {
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": [],
+    "checks": [
+      {
+        "fails": 0,
+        "name": "me 200",
+        "path": "::me 200",
+        "id": "30e7556edf82eff0e3762598c402eb40",
+        "passes": 55
+      },
+      {
+        "name": "orders 200",
+        "path": "::orders 200",
+        "id": "cba71426cf25a3e10b652088d545256e",
+        "passes": 55,
+        "fails": 0
+      },
+      {
+        "path": "::notifs 200",
+        "id": "1ae3ea1b2b808c4db81170e7a346a27a",
+        "passes": 55,
+        "fails": 0,
+        "name": "notifs 200"
+      },
+      {
+        "passes": 33,
+        "fails": 0,
+        "name": "cart add ok",
+        "path": "::cart add ok",
+        "id": "3476b21dcb095c2f01deccc20115d127"
+      },
+      {
+        "path": "::cart get 200",
+        "id": "474a04a5e9857e412a8803539486c280",
+        "passes": 33,
+        "fails": 0,
+        "name": "cart get 200"
+      },
+      {
+        "fails": 0,
+        "name": "coupon 200",
+        "path": "::coupon 200",
+        "id": "a4694bd50cc94199750ba03f09fd8e77",
+        "passes": 33
+      },
+      {
+        "id": "981c52cabeb9f59acfcea75637140716",
+        "passes": 44,
+        "fails": 0,
+        "name": "detail 200",
+        "path": "::detail 200"
+      },
+      {
+        "id": "6071b42de381d29ede62efa9e981a133",
+        "passes": 44,
+        "fails": 0,
+        "name": "reviews 200",
+        "path": "::reviews 200"
+      },
+      {
+        "name": "smartfit 200",
+        "path": "::smartfit 200",
+        "id": "e9a82495be211fe7d8d5df7c28744417",
+        "passes": 19,
+        "fails": 0
+      },
+      {
+        "path": "::discovery 200",
+        "id": "410de3fde3ac012ef432c1b150e1c283",
+        "passes": 41,
+        "fails": 0,
+        "name": "discovery 200"
+      },
+      {
+        "name": "search 200",
+        "path": "::search 200",
+        "id": "f1430541508c538fdf29bbd85cfe5de5",
+        "passes": 41,
+        "fails": 0
+      },
+      {
+        "passes": 11,
+        "fails": 0,
+        "name": "checkout transaction ok",
+        "path": "::checkout transaction ok",
+        "id": "d3ce871352ba200671ab2b61d206d44d"
+      },
+      {
+        "name": "facets 200",
+        "path": "::facets 200",
+        "id": "4f271996e6bc54bda0ccaf5166922e32",
+        "passes": 35,
+        "fails": 0
+      },
+      {
+        "name": "catalog 200",
+        "path": "::catalog 200",
+        "id": "eebf69297bd2d45f982329d2c19ee960",
+        "passes": 35,
+        "fails": 0
+      }
+    ],
+    "name": "",
+    "path": ""
+  },
+  "options": {
+    "summaryTrendStats": [
+      "avg",
+      "min",
+      "med",
+      "max",
+      "p(90)",
+      "p(95)",
+      "p(99)"
+    ],
+    "summaryTimeUnit": "",
+    "noColor": false
+  },
+  "state": {
+    "isStdOutTTY": false,
+    "isStdErrTTY": false,
+    "testRunDurationMs": 58067.5003
+  },
+  "metrics": {
+    "iteration_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 231.8445214285714,
+        "min": 207.6383,
+        "med": 224.6747,
+        "max": 462.4036,
+        "p(90)": 253.07152,
+        "p(95)": 286.90946499999984,
+        "p(99)": 328.52908399999995
+      }
+    },
+    "checkout_duration_ms": {
+      "contains": "time",
+      "values": {
+        "med": 39.7473,
+        "max": 58.3032,
+        "p(90)": 48.4632,
+        "p(95)": 53.3832,
+        "p(99)": 57.3192,
+        "avg": 37.88340909090909,
+        "min": 19.8883
+      },
+      "type": "trend"
+    },
+    "http_req_blocked": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 0,
+        "p(95)": 0,
+        "p(99)": 0.6604699999999917,
+        "avg": 0.03961337907375644,
+        "min": 0,
+        "med": 0,
+        "max": 13.5838
+      }
+    },
+    "http_req_connecting": {
+      "contains": "time",
+      "values": {
+        "p(99)": 0.5597099999999988,
+        "avg": 0.012532933104631216,
+        "min": 0,
+        "med": 0,
+        "max": 1.6945,
+        "p(90)": 0,
+        "p(95)": 0
+      },
+      "type": "trend"
+    },
+    "http_req_receiving": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 2.8978,
+        "p(90)": 0.56572,
+        "p(95)": 0.6257699999999999,
+        "p(99)": 1.1577799999999976,
+        "avg": 0.14897478559176666,
+        "min": 0,
+        "med": 0
+      }
+    },
+    "business_flow_success": {
+      "values": {
+        "passes": 238,
+        "fails": 0,
+        "rate": 1
+      },
+      "thresholds": {
+        "rate>0.98": {
+          "ok": true
+        }
+      },
+      "type": "rate",
+      "contains": "default"
+    },
+    "http_req_sending": {
+      "contains": "time",
+      "values": {
+        "p(90)": 0,
+        "p(95)": 0,
+        "p(99)": 0.5961959999999991,
+        "avg": 0.016859519725557458,
+        "min": 0,
+        "med": 0,
+        "max": 0.6778
+      },
+      "type": "trend"
+    },
+    "http_req_duration{expected_response:true}": {
+      "contains": "time",
+      "values": {
+        "p(99)": 95.20762199999999,
+        "avg": 14.258559176672382,
+        "min": 1.7207,
+        "med": 10.3204,
+        "max": 235.773,
+        "p(90)": 23.214720000000007,
+        "p(95)": 32.767399999999995
+      },
+      "type": "trend"
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 177788,
+        "rate": 3061.747088844463
+      }
+    },
+    "http_req_failed": {
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 583
+      },
+      "thresholds": {
+        "rate<0.02": {
+          "ok": true
+        }
+      },
+      "type": "rate"
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 583,
+        "rate": 10.040039557204773
+      }
+    },
+    "iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 238,
+        "rate": 4.0986782411916565
+      }
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "min": 2,
+        "max": 2,
+        "value": 2
+      }
+    },
+    "http_req_waiting": {
+      "contains": "time",
+      "values": {
+        "max": 235.2671,
+        "p(90)": 22.90856000000002,
+        "p(95)": 32.47374,
+        "p(99)": 95.20762199999999,
+        "avg": 14.092724871355058,
+        "min": 1.7207,
+        "med": 10.0643
+      },
+      "type": "trend"
+    },
+    "data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 4839906,
+        "rate": 83349.65298997036
+      }
+    },
+    "http_status_2xx": {
+      "contains": "default",
+      "values": {
+        "count": 573,
+        "rate": 9.867826185726132
+      },
+      "type": "counter"
+    },
+    "checks": {
+      "values": {
+        "rate": 1,
+        "passes": 534,
+        "fails": 0
+      },
+      "type": "rate",
+      "contains": "default"
+    },
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "max": 0,
+        "p(90)": 0,
+        "p(95)": 0,
+        "p(99)": 0
+      }
+    },
+    "vus": {
+      "contains": "default",
+      "values": {
+        "value": 1,
+        "min": 0,
+        "max": 1
+      },
+      "type": "gauge"
+    },
+    "http_req_duration": {
+      "thresholds": {
+        "p(95)<500": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 23.214720000000007,
+        "p(95)": 32.767399999999995,
+        "p(99)": 95.20762199999999,
+        "avg": 14.258559176672382,
+        "min": 1.7207,
+        "med": 10.3204,
+        "max": 235.773
+      }
+    }
+  },
+  "setup_data": {
+    "manifest": {
+      "contention_variant_id": 402,
+      "notification_count": 500,
+      "order_count": 512,
+      "category_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "cancel_variant_id": 403,
+      "coupons": {
+        "contention_10": "PERFCOUPON10",
+        "load_5pct": "PERFLOAD5",
+        "per_user_1": "PERFPERUSER1"
+      },
+      "fixture_product_id": 201,
+      "perf_usernames": [
+        "perf_user_001",
+        "perf_user_002",
+        "perf_user_003",
+        "perf_user_004",
+        "perf_user_005",
+        "perf_user_006",
+        "perf_user_007",
+        "perf_user_008",
+        "perf_user_009",
+        "perf_user_010",
+        "perf_user_011",
+        "perf_user_012",
+        "perf_user_013",
+        "perf_user_014",
+        "perf_user_015",
+        "perf_user_016",
+        "perf_user_017",
+        "perf_user_018",
+        "perf_user_019",
+        "perf_user_020",
+        "perf_user_021",
+        "perf_user_022",
+        "perf_user_023",
+        "perf_user_024",
+        "perf_user_025",
+        "perf_user_026",
+        "perf_user_027",
+        "perf_user_028",
+        "perf_user_029",
+        "perf_user_030",
+        "perf_user_031",
+        "perf_user_032",
+        "perf_user_033",
+        "perf_user_034",
+        "perf_user_035",
+        "perf_user_036",
+        "perf_user_037",
+        "perf_user_038",
+        "perf_user_039",
+        "perf_user_040",
+        "perf_user_041",
+        "perf_user_042",
+        "perf_user_043",
+        "perf_user_044",
+        "perf_user_045",
+        "perf_user_046",
+        "perf_user_047",
+        "perf_user_048",
+        "perf_user_049",
+        "perf_user_050",
+        "perf_user_051",
+        "perf_user_052",
+        "perf_user_053",
+        "perf_user_054",
+        "perf_user_055",
+        "perf_user_056",
+        "perf_user_057",
+        "perf_user_058",
+        "perf_user_059",
+        "perf_user_060",
+        "perf_user_061",
+        "perf_user_062",
+        "perf_user_063",
+        "perf_user_064",
+        "perf_user_065",
+        "perf_user_066",
+        "perf_user_067",
+        "perf_user_068",
+        "perf_user_069",
+        "perf_user_070",
+        "perf_user_071",
+        "perf_user_072",
+        "perf_user_073",
+        "perf_user_074",
+        "perf_user_075",
+        "perf_user_076",
+        "perf_user_077",
+        "perf_user_078",
+        "perf_user_079",
+        "perf_user_080",
+        "perf_user_081",
+        "perf_user_082",
+        "perf_user_083",
+        "perf_user_084",
+        "perf_user_085",
+        "perf_user_086",
+        "perf_user_087",
+        "perf_user_088",
+        "perf_user_089",
+        "perf_user_090",
+        "perf_user_091",
+        "perf_user_092",
+        "perf_user_093",
+        "perf_user_094",
+        "perf_user_095",
+        "perf_user_096",
+        "perf_user_097",
+        "perf_user_098",
+        "perf_user_099",
+        "perf_user_100",
+        "perf_user_101",
+        "perf_user_102",
+        "perf_user_103",
+        "perf_user_104",
+        "perf_user_105",
+        "perf_user_106",
+        "perf_user_107",
+        "perf_user_108",
+        "perf_user_109",
+        "perf_user_110",
+        "perf_user_111",
+        "perf_user_112",
+        "perf_user_113",
+        "perf_user_114",
+        "perf_user_115",
+        "perf_user_116",
+        "perf_user_117",
+        "perf_user_118",
+        "perf_user_119",
+        "perf_user_120",
+        "perf_user_121",
+        "perf_user_122",
+        "perf_user_123",
+        "perf_user_124",
+        "perf_user_125",
+        "perf_user_126",
+        "perf_user_127",
+        "perf_user_128",
+        "perf_user_129",
+        "perf_user_130",
+        "perf_user_131",
+        "perf_user_132",
+        "perf_user_133",
+        "perf_user_134",
+        "perf_user_135",
+        "perf_user_136",
+        "perf_user_137",
+        "perf_user_138",
+        "perf_user_139",
+        "perf_user_140",
+        "perf_user_141",
+        "perf_user_142",
+        "perf_user_143",
+        "perf_user_144",
+        "perf_user_145",
+        "perf_user_146",
+        "perf_user_147",
+        "perf_user_148",
+        "perf_user_149",
+        "perf_user_150",
+        "perf_user_151",
+        "perf_user_152",
+        "perf_user_153",
+        "perf_user_154",
+        "perf_user_155",
+        "perf_user_156",
+        "perf_user_157",
+        "perf_user_158",
+        "perf_user_159",
+        "perf_user_160",
+        "perf_user_161",
+        "perf_user_162",
+        "perf_user_163",
+        "perf_user_164",
+        "perf_user_165",
+        "perf_user_166",
+        "perf_user_167",
+        "perf_user_168",
+        "perf_user_169",
+        "perf_user_170",
+        "perf_user_171",
+        "perf_user_172",
+        "perf_user_173",
+        "perf_user_174",
+        "perf_user_175",
+        "perf_user_176",
+        "perf_user_177",
+        "perf_user_178",
+        "perf_user_179",
+        "perf_user_180",
+        "perf_user_181",
+        "perf_user_182",
+        "perf_user_183",
+        "perf_user_184",
+        "perf_user_185",
+        "perf_user_186",
+        "perf_user_187",
+        "perf_user_188",
+        "perf_user_189",
+        "perf_user_190",
+        "perf_user_191",
+        "perf_user_192",
+        "perf_user_193",
+        "perf_user_194",
+        "perf_user_195",
+        "perf_user_196",
+        "perf_user_197",
+        "perf_user_198",
+        "perf_user_199",
+        "perf_user_200"
+      ],
+      "product_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "user_count": 200,
+      "load_variant_ids": [
+        404,
+        405,
+        406,
+        407,
+        408,
+        409,
+        410,
+        411,
+        412,
+        413
+      ],
+      "product_count": 201,
+      "review_count": 1012,
+      "variant_count": 413,
+      "brand_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "tokens": [
+      {
+        "userId": "13",
+        "username": "perf_user_001",
+        "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwZXJmX3VzZXJfMDAxIiwidXNlcklkIjoxMywicm9sZXMiOlsiQ1VTVE9NRVIiXSwidHlwZSI6ImFjY2VzcyIsInRva2VuVmVyc2lvbiI6MCwianRpIjoiNWFkNjdiMTMtYzBiOS00NGYzLTk0ZDMtZGM4YThiZDY1MTdlIiwiaWF0IjoxNzk1OTcyNjY1LCJleHAiOjE3OTU5Nzk4NjV9.XHVurrkEgxzSyTT-tEHWHkDrRy8CAyYplsyhro_Ksxc",
+        "deviceCookie": "nOgyb96K1pjGTMyFHQWGbKeV48mGrNGdUSIv41IVJLI",
+        "refreshCookie": "fGJz8SMwHSxSYBYW2En7WSfnHkeH-QZ6mlo3a1CDIb5TcXxYA86Bh0ddwvCLQrcB"
+      },
+      {
+        "deviceCookie": null,
+        "refreshCookie": "7xVlkk99_3cHlVPF-yBtjpJxymALBHPAVbEj4d077uScL47fqxH7X-zbP1_aC0oQ",
+        "userId": "14",
+        "username": "perf_user_002",
+        "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwZXJmX3VzZXJfMDAyIiwidXNlcklkIjoxNCwicm9sZXMiOlsiQ1VTVE9NRVIiXSwidHlwZSI6ImFjY2VzcyIsInRva2VuVmVyc2lvbiI6MCwianRpIjoiMTRmZGYyNDUtODEyMS00MTQzLWI1YjktMGJjZGQ5NTkzMDNkIiwiaWF0IjoxNzk1OTcyNjY1LCJleHAiOjE3OTU5Nzk4NjV9.x7IKNNjLGcGCI0oOnEiqV3Bhq217_f7B_uABIXYD_tw"
+      },
+      {
+        "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwZXJmX3VzZXJfMDAzIiwidXNlcklkIjoxNSwicm9sZXMiOlsiQ1VTVE9NRVIiXSwidHlwZSI6ImFjY2VzcyIsInRva2VuVmVyc2lvbiI6MCwianRpIjoiZjBjYTQyOGItNjdiNy00NzljLTk2ZWUtNTVlN2MyNzY2ZDU2IiwiaWF0IjoxNzk1OTcyNjY1LCJleHAiOjE3OTU5Nzk4NjV9.rvDb55epvab17JydvV_ozFtp2tjADTyQptnPL9zA_Vc",
+        "deviceCookie": null,
+        "refreshCookie": "0IHI_tkreculbTzVwIDgmW4KSnWk5_vepeEHIm_lWkF6ShHmozaR8pfRTsbXMj9k",
+        "userId": "15",
+        "username": "perf_user_003"
+      },
+      {
+        "refreshCookie": "t3pDc4OXfFFrBN9K6O-hoXkQ2OpK9MBEkg0FseNSY7DVBhUXvVN-ieccMn2MJjPG",
+        "userId": "16",
+        "username": "perf_user_004",
+        "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwZXJmX3VzZXJfMDA0IiwidXNlcklkIjoxNiwicm9sZXMiOlsiQ1VTVE9NRVIiXSwidHlwZSI6ImFjY2VzcyIsInRva2VuVmVyc2lvbiI6MCwianRpIjoiNWNkOGI1NzAtN2I3MS00YjZkLWFlODctZDJlODdlOTZmNTJmIiwiaWF0IjoxNzk1OTcyNjY1LCJleHAiOjE3OTU5Nzk4NjV9.M1xYUraD7drVyTEK3Ty6vdSTU7Eqf2_DuDRdwFrPhtY",
+        "deviceCookie": null
+      },
+      {
+        "deviceCookie": null,
+        "refreshCookie": "aQWreCZhnc-EOA00qkHZCd4k-Ksxm6snOxvFVWlIZmNMDcBmru9c4n3qPIa8BF5p",
+        "userId": "17",
+        "username": "perf_user_005",
+        "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwZXJmX3VzZXJfMDA1IiwidXNlcklkIjoxNywicm9sZXMiOlsiQ1VTVE9NRVIiXSwidHlwZSI6ImFjY2VzcyIsInRva2VuVmVyc2lvbiI6MCwianRpIjoiNDg0NzhlMTYtMTdkZC00MmNkLTkzOTgtYzM3ODNkODJhNDg2IiwiaWF0IjoxNzk1OTcyNjY2LCJleHAiOjE3OTU5Nzk4NjZ9.e91JTkTv8Qe_zpjChfok9b0KKpKdNinMdCjyDxLt2Zg"
+      },
+      {
+        "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwZXJmX3VzZXJfMDA2IiwidXNlcklkIjoxOCwicm9sZXMiOlsiQ1VTVE9NRVIiXSwidHlwZSI6ImFjY2VzcyIsInRva2VuVmVyc2lvbiI6MCwianRpIjoiNmMxMjNlNDctNDYzMy00NWEzLTk3YTgtMzU3NmYxNDgzNmNiIiwiaWF0IjoxNzk1OTcyNjY2LCJleHAiOjE3OTU5Nzk4NjZ9.w5QR5j1K3p1o_ovjq681F2MoXxOtA2V7xPX9Mqs08_w",
+        "deviceCookie": null,
+        "refreshCookie": "6tdARwuHnu9Boxhj-noo0HkmXYFh64EjBNE9wS1OfBl22jh-C5SvAN2ToE9m-kbi",
+        "userId": "18",
+        "username": "perf_user_006"
+      },
+      {
+        "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwZXJmX3VzZXJfMDA3IiwidXNlcklkIjoxOSwicm9sZXMiOlsiQ1VTVE9NRVIiXSwidHlwZSI6ImFjY2VzcyIsInRva2VuVmVyc2lvbiI6MCwianRpIjoiN2Y3NDk4NGItZGU3MS00OTZhLWE1M2EtMDU2MjM0OGEzODZkIiwiaWF0IjoxNzk1OTcyNjY2LCJleHAiOjE3OTU5Nzk4NjZ9.vMcR_vvP4AI_ouIPV0VGBWrlZ4ZEDOHLB-uH6N2Dv3U",
+        "deviceCookie": null,
+        "refreshCookie": "_KMyyigULP8ShJRRehtgDtbfmBJp-CIWPSMaFwJ1gCAdwzOf9lJRGECTLG11gXt_",
+        "userId": "19",
+        "username": "perf_user_007"
+      },
+      {
+        "deviceCookie": null,
+        "refreshCookie": "cW0othOuB7_xzUsCH1kMnOXfpwHOh9oMG38kpHJNkI5siTI2LTTNsBImJudCYstG",
+        "userId": "20",
+        "username": "perf_user_008",
+        "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwZXJmX3VzZXJfMDA4IiwidXNlcklkIjoyMCwicm9sZXMiOlsiQ1VTVE9NRVIiXSwidHlwZSI6ImFjY2VzcyIsInRva2VuVmVyc2lvbiI6MCwianRpIjoiYTQzMTJlMTctNDZlMy00NDFkLWI3MDItNGFhODlhMmM5ZWVhIiwiaWF0IjoxNzk1OTcyNjY2LCJleHAiOjE3OTU5Nzk4NjZ9.ujN3LcgeOd3QQu8fa3PjfeO8lLLCdSEBIFijuivv1jg"
+      },
+      {
+        "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwZXJmX3VzZXJfMDA5IiwidXNlcklkIjoyMSwicm9sZXMiOlsiQ1VTVE9NRVIiXSwidHlwZSI6ImFjY2VzcyIsInRva2VuVmVyc2lvbiI6MCwianRpIjoiYzEzMzUyOGUtNTU0YS00ODcyLTk0YWItYzU4ZDkxYzRmYTA2IiwiaWF0IjoxNzk1OTcyNjY2LCJleHAiOjE3OTU5Nzk4NjZ9.-Z9Q0tCksXcdzMg3UZZYzUU-Ffy5bh_xQbLsp4fhD9k",
+        "deviceCookie": null,
+        "refreshCookie": "uLJ2f7trwkXKnwC8163ACs26ZjBxlQjgRkgaF2bWaluRBEuiswEvFL3RY97mKKiE",
+        "userId": "21",
+        "username": "perf_user_009"
+      },
+      {
+        "refreshCookie": "bbjLGfAsasM4uhLKaJg4z9LXCaXoiqBph-oFjReWDSF6pKceuzUqEetHJPz1iqyu",
+        "userId": "22",
+        "username": "perf_user_010",
+        "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwZXJmX3VzZXJfMDEwIiwidXNlcklkIjoyMiwicm9sZXMiOlsiQ1VTVE9NRVIiXSwidHlwZSI6ImFjY2VzcyIsInRva2VuVmVyc2lvbiI6MCwianRpIjoiMzk5MWMwZjYtMzI1ZS00YTA1LWIyNTUtZjIwYzc2MTVlNjAyIiwiaWF0IjoxNzk1OTcyNjY2LCJleHAiOjE3OTU5Nzk4NjZ9.rWv9hECTLmePj7MCIIMd9nUt5z7-APaLiRXcGDooDVk",
+        "deviceCookie": null
+      }
+    ]
+  }
+}

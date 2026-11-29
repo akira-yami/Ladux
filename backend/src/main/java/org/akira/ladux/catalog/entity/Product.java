@@ -70,6 +70,14 @@ public class Product {
     @Column(nullable = false)
     private boolean isActive = true;
 
+    @Builder.Default
+    @Column(name = "avg_rating", nullable = false)
+    private double avgRating = 0.0;
+
+    @Builder.Default
+    @Column(name = "review_count", nullable = false)
+    private long reviewCount = 0L;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     @CreatedDate
     private Instant createdAt;

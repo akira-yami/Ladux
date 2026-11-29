@@ -1,0 +1,703 @@
+{
+  "generated_at": "2026-11-29T18:07:05.590Z",
+  "base_url": "http://localhost:5173",
+  "chrome_path": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "results": [
+    {
+      "route": "home",
+      "path": "/",
+      "preset": "desktop",
+      "runs": [
+        {
+          "performance_score": 77,
+          "accessibility_score": 100,
+          "best_practices_score": 96,
+          "seo_score": 66,
+          "fcp_ms": 971,
+          "lcp_ms": 1611,
+          "tbt_ms": 0,
+          "cls": 0.3033,
+          "ttfb_ms": 2,
+          "speed_index_ms": 1175,
+          "network_request_count": 21,
+          "total_transfer_kb": 1143.3,
+          "failed_requests": [
+            {
+              "url": "http://localhost:18080/api/v1/auth/refresh",
+              "statusCode": 401
+            }
+          ]
+        },
+        {
+          "performance_score": 79,
+          "accessibility_score": 100,
+          "best_practices_score": 96,
+          "seo_score": 66,
+          "fcp_ms": 802,
+          "lcp_ms": 1414,
+          "tbt_ms": 0,
+          "cls": 0.333,
+          "ttfb_ms": 3,
+          "speed_index_ms": 802,
+          "network_request_count": 19,
+          "total_transfer_kb": 1143.3,
+          "failed_requests": [
+            {
+              "url": "http://localhost:18080/api/v1/auth/refresh",
+              "statusCode": 401
+            }
+          ]
+        },
+        {
+          "performance_score": 79,
+          "accessibility_score": 100,
+          "best_practices_score": 96,
+          "seo_score": 66,
+          "fcp_ms": 790,
+          "lcp_ms": 1338,
+          "tbt_ms": 0,
+          "cls": 0.333,
+          "ttfb_ms": 1,
+          "speed_index_ms": 790,
+          "network_request_count": 19,
+          "total_transfer_kb": 1143.3,
+          "failed_requests": [
+            {
+              "url": "http://localhost:18080/api/v1/auth/refresh",
+              "statusCode": 401
+            }
+          ]
+        }
+      ],
+      "median": {
+        "performance_score": 79,
+        "accessibility_score": 100,
+        "best_practices_score": 96,
+        "seo_score": 66,
+        "fcp_ms": 802,
+        "lcp_ms": 1414,
+        "tbt_ms": 0,
+        "cls": 0.333,
+        "ttfb_ms": 2,
+        "speed_index_ms": 802,
+        "network_request_count": 19,
+        "total_transfer_kb": 1143.3,
+        "failed_requests": [
+          {
+            "url": "http://localhost:18080/api/v1/auth/refresh",
+            "statusCode": 401
+          }
+        ]
+      }
+    },
+    {
+      "route": "home",
+      "path": "/",
+      "preset": "mobile",
+      "runs": [
+        {
+          "performance_score": 50,
+          "accessibility_score": 100,
+          "best_practices_score": 96,
+          "seo_score": 66,
+          "fcp_ms": 4332,
+          "lcp_ms": 7417,
+          "tbt_ms": 21,
+          "cls": 0.2957,
+          "ttfb_ms": 1,
+          "speed_index_ms": 4332,
+          "network_request_count": 19,
+          "total_transfer_kb": 1143.3,
+          "failed_requests": [
+            {
+              "url": "http://localhost:18080/api/v1/auth/refresh",
+              "statusCode": 401
+            }
+          ]
+        },
+        {
+          "performance_score": 50,
+          "accessibility_score": 100,
+          "best_practices_score": 96,
+          "seo_score": 66,
+          "fcp_ms": 4346,
+          "lcp_ms": 7254,
+          "tbt_ms": 81,
+          "cls": 0.2957,
+          "ttfb_ms": 2,
+          "speed_index_ms": 4346,
+          "network_request_count": 19,
+          "total_transfer_kb": 1143.3,
+          "failed_requests": [
+            {
+              "url": "http://localhost:18080/api/v1/auth/refresh",
+              "statusCode": 401
+            }
+          ]
+        },
+        {
+          "performance_score": 63,
+          "accessibility_score": 100,
+          "best_practices_score": 96,
+          "seo_score": 66,
+          "fcp_ms": 4428,
+          "lcp_ms": 7502,
+          "tbt_ms": 171,
+          "cls": 0.0016,
+          "ttfb_ms": 1,
+          "speed_index_ms": 4428,
+          "network_request_count": 19,
+          "total_transfer_kb": 1143.3,
+          "failed_requests": [
+            {
+              "url": "http://localhost:18080/api/v1/auth/refresh",
+              "statusCode": 401
+            }
+          ]
+        }
+      ],
+      "median": {
+        "performance_score": 50,
+        "accessibility_score": 100,
+        "best_practices_score": 96,
+        "seo_score": 66,
+        "fcp_ms": 4346,
+        "lcp_ms": 7417,
+        "tbt_ms": 81,
+        "cls": 0.2957,
+        "ttfb_ms": 1,
+        "speed_index_ms": 4346,
+        "network_request_count": 19,
+        "total_transfer_kb": 1143.3,
+        "failed_requests": [
+          {
+            "url": "http://localhost:18080/api/v1/auth/refresh",
+            "statusCode": 401
+          }
+        ]
+      }
+    },
+    {
+      "route": "products",
+      "path": "/products",
+      "preset": "desktop",
+      "runs": [
+        {
+          "performance_score": 93,
+          "accessibility_score": 98,
+          "best_practices_score": 96,
+          "seo_score": 66,
+          "fcp_ms": 881,
+          "lcp_ms": 1058,
+          "tbt_ms": 0,
+          "cls": 0.1255,
+          "ttfb_ms": 1,
+          "speed_index_ms": 1109,
+          "network_request_count": 21,
+          "total_transfer_kb": 1105.9,
+          "failed_requests": [
+            {
+              "url": "http://localhost:18080/api/v1/auth/refresh",
+              "statusCode": 401
+            }
+          ]
+        },
+        {
+          "performance_score": 90,
+          "accessibility_score": 98,
+          "best_practices_score": 96,
+          "seo_score": 66,
+          "fcp_ms": 907,
+          "lcp_ms": 1438,
+          "tbt_ms": 0,
+          "cls": 0.1244,
+          "ttfb_ms": 9,
+          "speed_index_ms": 1195,
+          "network_request_count": 21,
+          "total_transfer_kb": 1105.9,
+          "failed_requests": [
+            {
+              "url": "http://localhost:18080/api/v1/auth/refresh",
+              "statusCode": 401
+            }
+          ]
+        },
+        {
+          "performance_score": 93,
+          "accessibility_score": 98,
+          "best_practices_score": 96,
+          "seo_score": 66,
+          "fcp_ms": 883,
+          "lcp_ms": 1054,
+          "tbt_ms": 0,
+          "cls": 0.1244,
+          "ttfb_ms": 4,
+          "speed_index_ms": 1194,
+          "network_request_count": 21,
+          "total_transfer_kb": 1105.9,
+          "failed_requests": [
+            {
+              "url": "http://localhost:18080/api/v1/auth/refresh",
+              "statusCode": 401
+            }
+          ]
+        }
+      ],
+      "median": {
+        "performance_score": 93,
+        "accessibility_score": 98,
+        "best_practices_score": 96,
+        "seo_score": 66,
+        "fcp_ms": 883,
+        "lcp_ms": 1058,
+        "tbt_ms": 0,
+        "cls": 0.1244,
+        "ttfb_ms": 4,
+        "speed_index_ms": 1194,
+        "network_request_count": 21,
+        "total_transfer_kb": 1105.9,
+        "failed_requests": [
+          {
+            "url": "http://localhost:18080/api/v1/auth/refresh",
+            "statusCode": 401
+          }
+        ]
+      }
+    },
+    {
+      "route": "products",
+      "path": "/products",
+      "preset": "mobile",
+      "runs": [
+        {
+          "performance_score": 60,
+          "accessibility_score": 100,
+          "best_practices_score": 96,
+          "seo_score": 66,
+          "fcp_ms": 4624,
+          "lcp_ms": 4624,
+          "tbt_ms": 312,
+          "cls": 0.1373,
+          "ttfb_ms": 24,
+          "speed_index_ms": 4624,
+          "network_request_count": 21,
+          "total_transfer_kb": 1105.9,
+          "failed_requests": [
+            {
+              "url": "http://localhost:18080/api/v1/auth/refresh",
+              "statusCode": 401
+            }
+          ]
+        },
+        {
+          "performance_score": 69,
+          "accessibility_score": 100,
+          "best_practices_score": 96,
+          "seo_score": 66,
+          "fcp_ms": 4413,
+          "lcp_ms": 4413,
+          "tbt_ms": 247,
+          "cls": 0.0006,
+          "ttfb_ms": 3,
+          "speed_index_ms": 4413,
+          "network_request_count": 21,
+          "total_transfer_kb": 1105.9,
+          "failed_requests": [
+            {
+              "url": "http://localhost:18080/api/v1/auth/refresh",
+              "statusCode": 401
+            }
+          ]
+        },
+        {
+          "performance_score": 69,
+          "accessibility_score": 100,
+          "best_practices_score": 96,
+          "seo_score": 66,
+          "fcp_ms": 4337,
+          "lcp_ms": 4337,
+          "tbt_ms": 83,
+          "cls": 0.1375,
+          "ttfb_ms": 2,
+          "speed_index_ms": 4337,
+          "network_request_count": 21,
+          "total_transfer_kb": 1105.9,
+          "failed_requests": [
+            {
+              "url": "http://localhost:18080/api/v1/auth/refresh",
+              "statusCode": 401
+            }
+          ]
+        }
+      ],
+      "median": {
+        "performance_score": 69,
+        "accessibility_score": 100,
+        "best_practices_score": 96,
+        "seo_score": 66,
+        "fcp_ms": 4413,
+        "lcp_ms": 4413,
+        "tbt_ms": 247,
+        "cls": 0.1373,
+        "ttfb_ms": 3,
+        "speed_index_ms": 4413,
+        "network_request_count": 21,
+        "total_transfer_kb": 1105.9,
+        "failed_requests": [
+          {
+            "url": "http://localhost:18080/api/v1/auth/refresh",
+            "statusCode": 401
+          }
+        ]
+      }
+    },
+    {
+      "route": "product_detail",
+      "path": "/products/1",
+      "preset": "desktop",
+      "runs": [
+        {
+          "performance_score": 99,
+          "accessibility_score": 100,
+          "best_practices_score": 96,
+          "seo_score": 66,
+          "fcp_ms": 802,
+          "lcp_ms": 802,
+          "tbt_ms": 0,
+          "cls": 0.0004,
+          "ttfb_ms": 1,
+          "speed_index_ms": 802,
+          "network_request_count": 11,
+          "total_transfer_kb": 1034.5,
+          "failed_requests": [
+            {
+              "url": "http://localhost:18080/api/v1/auth/refresh",
+              "statusCode": 401
+            }
+          ]
+        },
+        {
+          "performance_score": 98,
+          "accessibility_score": 100,
+          "best_practices_score": 96,
+          "seo_score": 66,
+          "fcp_ms": 843,
+          "lcp_ms": 843,
+          "tbt_ms": 0,
+          "cls": 0.0004,
+          "ttfb_ms": 4,
+          "speed_index_ms": 843,
+          "network_request_count": 11,
+          "total_transfer_kb": 1034.5,
+          "failed_requests": [
+            {
+              "url": "http://localhost:18080/api/v1/auth/refresh",
+              "statusCode": 401
+            }
+          ]
+        },
+        {
+          "performance_score": 99,
+          "accessibility_score": 100,
+          "best_practices_score": 96,
+          "seo_score": 66,
+          "fcp_ms": 794,
+          "lcp_ms": 794,
+          "tbt_ms": 0,
+          "cls": 0.0004,
+          "ttfb_ms": 1,
+          "speed_index_ms": 794,
+          "network_request_count": 11,
+          "total_transfer_kb": 1034.5,
+          "failed_requests": [
+            {
+              "url": "http://localhost:18080/api/v1/auth/refresh",
+              "statusCode": 401
+            }
+          ]
+        }
+      ],
+      "median": {
+        "performance_score": 99,
+        "accessibility_score": 100,
+        "best_practices_score": 96,
+        "seo_score": 66,
+        "fcp_ms": 802,
+        "lcp_ms": 802,
+        "tbt_ms": 0,
+        "cls": 0.0004,
+        "ttfb_ms": 1,
+        "speed_index_ms": 802,
+        "network_request_count": 11,
+        "total_transfer_kb": 1034.5,
+        "failed_requests": [
+          {
+            "url": "http://localhost:18080/api/v1/auth/refresh",
+            "statusCode": 401
+          }
+        ]
+      }
+    },
+    {
+      "route": "product_detail",
+      "path": "/products/1",
+      "preset": "mobile",
+      "runs": [
+        {
+          "performance_score": 73,
+          "accessibility_score": 100,
+          "best_practices_score": 96,
+          "seo_score": 66,
+          "fcp_ms": 4362,
+          "lcp_ms": 4362,
+          "tbt_ms": 111,
+          "cls": 0,
+          "ttfb_ms": 1,
+          "speed_index_ms": 4362,
+          "network_request_count": 11,
+          "total_transfer_kb": 1034.5,
+          "failed_requests": [
+            {
+              "url": "http://localhost:18080/api/v1/auth/refresh",
+              "statusCode": 401
+            }
+          ]
+        },
+        {
+          "performance_score": 73,
+          "accessibility_score": 100,
+          "best_practices_score": 96,
+          "seo_score": 66,
+          "fcp_ms": 4354,
+          "lcp_ms": 4354,
+          "tbt_ms": 130,
+          "cls": 0,
+          "ttfb_ms": 2,
+          "speed_index_ms": 4354,
+          "network_request_count": 11,
+          "total_transfer_kb": 1034.5,
+          "failed_requests": [
+            {
+              "url": "http://localhost:18080/api/v1/auth/refresh",
+              "statusCode": 401
+            }
+          ]
+        },
+        {
+          "performance_score": 75,
+          "accessibility_score": 100,
+          "best_practices_score": 96,
+          "seo_score": 66,
+          "fcp_ms": 4253,
+          "lcp_ms": 4253,
+          "tbt_ms": 14,
+          "cls": 0.0004,
+          "ttfb_ms": 1,
+          "speed_index_ms": 4253,
+          "network_request_count": 11,
+          "total_transfer_kb": 1034.5,
+          "failed_requests": [
+            {
+              "url": "http://localhost:18080/api/v1/auth/refresh",
+              "statusCode": 401
+            }
+          ]
+        }
+      ],
+      "median": {
+        "performance_score": 73,
+        "accessibility_score": 100,
+        "best_practices_score": 96,
+        "seo_score": 66,
+        "fcp_ms": 4354,
+        "lcp_ms": 4354,
+        "tbt_ms": 111,
+        "cls": 0,
+        "ttfb_ms": 1,
+        "speed_index_ms": 4354,
+        "network_request_count": 11,
+        "total_transfer_kb": 1034.5,
+        "failed_requests": [
+          {
+            "url": "http://localhost:18080/api/v1/auth/refresh",
+            "statusCode": 401
+          }
+        ]
+      }
+    },
+    {
+      "route": "smartfit",
+      "path": "/smartfit",
+      "preset": "desktop",
+      "runs": [
+        {
+          "performance_score": 91,
+          "accessibility_score": 100,
+          "best_practices_score": 96,
+          "seo_score": 66,
+          "fcp_ms": 791,
+          "lcp_ms": 1290,
+          "tbt_ms": 0,
+          "cls": 0.1334,
+          "ttfb_ms": 1,
+          "speed_index_ms": 791,
+          "network_request_count": 16,
+          "total_transfer_kb": 1062.8,
+          "failed_requests": [
+            {
+              "url": "http://localhost:18080/api/v1/auth/refresh",
+              "statusCode": 401
+            }
+          ]
+        },
+        {
+          "performance_score": 91,
+          "accessibility_score": 100,
+          "best_practices_score": 96,
+          "seo_score": 66,
+          "fcp_ms": 825,
+          "lcp_ms": 1360,
+          "tbt_ms": 0,
+          "cls": 0.1341,
+          "ttfb_ms": 2,
+          "speed_index_ms": 825,
+          "network_request_count": 16,
+          "total_transfer_kb": 1062.8,
+          "failed_requests": [
+            {
+              "url": "http://localhost:18080/api/v1/auth/refresh",
+              "statusCode": 401
+            }
+          ]
+        },
+        {
+          "performance_score": 90,
+          "accessibility_score": 100,
+          "best_practices_score": 96,
+          "seo_score": 66,
+          "fcp_ms": 790,
+          "lcp_ms": 1311,
+          "tbt_ms": 0,
+          "cls": 0.1472,
+          "ttfb_ms": 1,
+          "speed_index_ms": 790,
+          "network_request_count": 16,
+          "total_transfer_kb": 1062.8,
+          "failed_requests": [
+            {
+              "url": "http://localhost:18080/api/v1/auth/refresh",
+              "statusCode": 401
+            }
+          ]
+        }
+      ],
+      "median": {
+        "performance_score": 91,
+        "accessibility_score": 100,
+        "best_practices_score": 96,
+        "seo_score": 66,
+        "fcp_ms": 791,
+        "lcp_ms": 1311,
+        "tbt_ms": 0,
+        "cls": 0.1341,
+        "ttfb_ms": 1,
+        "speed_index_ms": 791,
+        "network_request_count": 16,
+        "total_transfer_kb": 1062.8,
+        "failed_requests": [
+          {
+            "url": "http://localhost:18080/api/v1/auth/refresh",
+            "statusCode": 401
+          }
+        ]
+      }
+    },
+    {
+      "route": "smartfit",
+      "path": "/smartfit",
+      "preset": "mobile",
+      "runs": [
+        {
+          "performance_score": 73,
+          "accessibility_score": 100,
+          "best_practices_score": 96,
+          "seo_score": 66,
+          "fcp_ms": 4396,
+          "lcp_ms": 4396,
+          "tbt_ms": 98,
+          "cls": 0,
+          "ttfb_ms": 1,
+          "speed_index_ms": 4396,
+          "network_request_count": 16,
+          "total_transfer_kb": 1062.8,
+          "failed_requests": [
+            {
+              "url": "http://localhost:18080/api/v1/auth/refresh",
+              "statusCode": 401
+            }
+          ]
+        },
+        {
+          "performance_score": 60,
+          "accessibility_score": 100,
+          "best_practices_score": 96,
+          "seo_score": 66,
+          "fcp_ms": 4306,
+          "lcp_ms": 4306,
+          "tbt_ms": 29,
+          "cls": 0.2956,
+          "ttfb_ms": 2,
+          "speed_index_ms": 4306,
+          "network_request_count": 16,
+          "total_transfer_kb": 1062.8,
+          "failed_requests": [
+            {
+              "url": "http://localhost:18080/api/v1/auth/refresh",
+              "statusCode": 401
+            }
+          ]
+        },
+        {
+          "performance_score": 59,
+          "accessibility_score": 100,
+          "best_practices_score": 96,
+          "seo_score": 66,
+          "fcp_ms": 4342,
+          "lcp_ms": 4342,
+          "tbt_ms": 67,
+          "cls": 0.2956,
+          "ttfb_ms": 1,
+          "speed_index_ms": 4342,
+          "network_request_count": 16,
+          "total_transfer_kb": 1062.8,
+          "failed_requests": [
+            {
+              "url": "http://localhost:18080/api/v1/auth/refresh",
+              "statusCode": 401
+            }
+          ]
+        }
+      ],
+      "median": {
+        "performance_score": 60,
+        "accessibility_score": 100,
+        "best_practices_score": 96,
+        "seo_score": 66,
+        "fcp_ms": 4342,
+        "lcp_ms": 4342,
+        "tbt_ms": 67,
+        "cls": 0.2956,
+        "ttfb_ms": 1,
+        "speed_index_ms": 4342,
+        "network_request_count": 16,
+        "total_transfer_kb": 1062.8,
+        "failed_requests": [
+          {
+            "url": "http://localhost:18080/api/v1/auth/refresh",
+            "statusCode": 401
+          }
+        ]
+      }
+    }
+  ]
+}

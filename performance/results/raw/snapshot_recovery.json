@@ -1,0 +1,959 @@
+{
+  "timestamp": "2026-11-29T17:35:15.682882+00:00",
+  "label": "recovery",
+  "host": {
+    "cpu_percent": 46.1,
+    "ram_used_gib": 10.8,
+    "ram_percent": 68.7
+  },
+  "prometheus": {
+    "jvm_heap_used_mb": 206.208740234375,
+    "jvm_heap_max_mb": 499.99999809265137,
+    "jvm_nonheap_used_mb": 223.0220184326172,
+    "jvm_gc_pause_count_total": 770.0,
+    "jvm_gc_pause_sum_seconds": 10.337,
+    "jvm_threads_live": 225.0,
+    "tomcat_threads_busy": null,
+    "tomcat_threads_current": null,
+    "tomcat_threads_max": null,
+    "process_cpu_usage": 0.10288270377733598,
+    "system_cpu_usage": 0.24204771371769385,
+    "hikaricp_active": 1.0,
+    "hikaricp_idle": 14.0,
+    "hikaricp_pending": 0.0,
+    "hikaricp_max": 15.0,
+    "hikaricp_acquire_max_s": 0.596926999,
+    "http_rps_30s": 103.1006201240248,
+    "http_p95_30s": 0.01767854510372342,
+    "http_active_count": null,
+    "pg_connections": 16.0,
+    "pg_deadlocks": 0.0
+  },
+  "docker_containers": [
+    {
+      "BlockIO": "0B / 0B",
+      "CPUPerc": "0.69%",
+      "Container": "14f391027583db15380021558112559e07c216aed33365b423cf4b328b4c474f",
+      "ID": "14f391027583",
+      "MemPerc": "71.72%",
+      "MemUsage": "550.8MiB / 768MiB",
+      "Name": "ladux-perf-app-1",
+      "NetIO": "4.84GB / 4.7GB",
+      "PIDs": "240"
+    },
+    {
+      "BlockIO": "0B / 0B",
+      "CPUPerc": "0.18%",
+      "Container": "2e5b930b843ffc9f53bb7ef9eb231de39ef031acd4fd1da7bcaa9745579e8c7c",
+      "ID": "2e5b930b843f",
+      "MemPerc": "36.22%",
+      "MemUsage": "52.15MiB / 144MiB",
+      "Name": "ladux-perf-grafana-1",
+      "NetIO": "11.2MB / 385kB",
+      "PIDs": "18"
+    },
+    {
+      "BlockIO": "0B / 0B",
+      "CPUPerc": "0.51%",
+      "Container": "d2f62c01ffb80ade06a5fac639c9d227e36b33aa2ad881a4aa983c355ae0aaaf",
+      "ID": "d2f62c01ffb8",
+      "MemPerc": "79.31%",
+      "MemUsage": "126.9MiB / 160MiB",
+      "Name": "ladux-perf-prometheus-1",
+      "NetIO": "121MB / 1.2MB",
+      "PIDs": "10"
+    },
+    {
+      "BlockIO": "0B / 0B",
+      "CPUPerc": "0.00%",
+      "Container": "b0dc68dace0484377de29118f5d3c5143ea0cbefbb627ef4d256a5b110ad73ce",
+      "ID": "b0dc68dace04",
+      "MemPerc": "22.60%",
+      "MemUsage": "10.85MiB / 48MiB",
+      "Name": "ladux-perf-redis-exporter-1",
+      "NetIO": "7.41MB / 2.94MB",
+      "PIDs": "10"
+    },
+    {
+      "BlockIO": "0B / 0B",
+      "CPUPerc": "3.20%",
+      "Container": "9445820d384749fa2f3708e15ca56acede59a2bcd41b4515d673b82586faeb7a",
+      "ID": "9445820d3847",
+      "MemPerc": "21.72%",
+      "MemUsage": "10.43MiB / 48MiB",
+      "Name": "ladux-perf-postgres-exporter-1",
+      "NetIO": "15.9MB / 7.54MB",
+      "PIDs": "7"
+    },
+    {
+      "BlockIO": "0B / 0B",
+      "CPUPerc": "0.00%",
+      "Container": "c9030e7372652415a766645c43cca243b6251c2c8772fd0dbe2b7980fc9a29a7",
+      "ID": "c9030e737265",
+      "MemPerc": "4.34%",
+      "MemUsage": "2.082MiB / 48MiB",
+      "Name": "ladux-perf-frontend-1",
+      "NetIO": "3.3kB / 126B",
+      "PIDs": "5"
+    },
+    {
+      "BlockIO": "0B / 0B",
+      "CPUPerc": "4.08%",
+      "Container": "04490224ae28b6175211127152872730859a4f4eafb215b65dd185eb05d6eac2",
+      "ID": "04490224ae28",
+      "MemPerc": "70.83%",
+      "MemUsage": "158.6MiB / 224MiB",
+      "Name": "ladux-perf-postgres-1",
+      "NetIO": "345MB / 4.28GB",
+      "PIDs": "21"
+    },
+    {
+      "BlockIO": "0B / 0B",
+      "CPUPerc": "0.36%",
+      "Container": "a00776856f4c4ca2c3d30add5a712783df4d18cf5d77c9fbbd94c535932ac9f7",
+      "ID": "a00776856f4c",
+      "MemPerc": "17.34%",
+      "MemUsage": "11.1MiB / 64MiB",
+      "Name": "ladux-perf-redis-1",
+      "NetIO": "1.29GB / 423MB",
+      "PIDs": "6"
+    }
+  ],
+  "redis": {
+    "connected_clients": "4",
+    "used_memory": "2409600",
+    "used_memory_human": "2.30M",
+    "used_memory_peak_human": "2.74M",
+    "maxmemory": "50331648",
+    "total_commands_processed": "5268449",
+    "expired_keys": "566",
+    "evicted_keys": "0",
+    "keyspace_hits": "3395308",
+    "keyspace_misses": "19196",
+    "db0": "keys=959,expires=959,avg_ttl=307678,subexpiry=0",
+    "hit_ratio": 0.9944,
+    "total_keys": "959"
+  },
+  "postgres": {
+    "database": [
+      {
+        "datname": "ladux",
+        "numbackends": 16,
+        "xact_commit": 420091,
+        "xact_rollback": 264,
+        "blks_read": 30,
+        "blks_hit": 75945032,
+        "buffer_hit_ratio": 1.0,
+        "tup_returned": 440390536,
+        "tup_fetched": 99765624,
+        "tup_inserted": 50260,
+        "tup_updated": 24707,
+        "tup_deleted": 12768,
+        "deadlocks": 0,
+        "temp_files": 0,
+        "temp_bytes": 0
+      }
+    ],
+    "top_queries": [
+      {
+        "query": "SELECT p.id\nFROM products p\nWHERE p.is_active = $10\n  AND EXISTS (\n        SELECT $11 FROM product_variants pv\n        WHERE pv.product_id = p.id AND pv.is_active = $12 AND pv.stock_quantity > $13\n          AND COALESCE(pv.discount_price, p",
+        "calls": 24419,
+        "total_ms": 34965.3,
+        "mean_ms": 1.432,
+        "max_ms": 40.93,
+        "rows": 42973,
+        "shared_blks_hit": 411609,
+        "shared_blks_read": 0
+      },
+      {
+        "query": "SELECT COUNT(DISTINCT p.id) FROM products p JOIN brands b ON b.id = p.brand_id\nJOIN categories c ON c.id = p.category_id\nJOIN product_variants v ON v.product_id = p.id\nWHERE p.is_active AND c.is_active AND v.is_active\n AND STRPOS(LOWER(CONC",
+        "calls": 24419,
+        "total_ms": 33608.41,
+        "mean_ms": 1.376,
+        "max_ms": 49.01,
+        "rows": 24419,
+        "shared_blks_hit": 598512,
+        "shared_blks_read": 0
+      },
+      {
+        "query": "select distinct p1_0.id,p1_0.battery,p1_0.brand_id,b1_0.id,b1_0.logo_url,b1_0.name,b1_0.slug,p1_0.category_id,c1_0.id,c1_0.image_url,c1_0.is_active,c1_0.name,c1_0.slug,p1_0.cpu,p1_0.created_at,p1_0.description,p1_0.display,p1_0.gpu,i1_0.pro",
+        "calls": 40865,
+        "total_ms": 33446.37,
+        "mean_ms": 0.818,
+        "max_ms": 19.08,
+        "rows": 2051140,
+        "shared_blks_hit": 816350,
+        "shared_blks_read": 0
+      },
+      {
+        "query": "select o1_0.id from orders o1_0 where o1_0.user_id=$1 order by o1_0.id desc fetch first $2 rows only",
+        "calls": 35145,
+        "total_ms": 24919.67,
+        "mean_ms": 0.709,
+        "max_ms": 32.19,
+        "rows": 300826,
+        "shared_blks_hit": 49838373,
+        "shared_blks_read": 0
+      },
+      {
+        "query": "select u1_0.id,u1_0.auth_provider,c1_0.user_id,c1_0.avatar_url,c1_0.email,c1_0.email_verified_at,c1_0.full_name,c1_0.level,c1_0.loyalty_points,c1_0.phone,c1_0.total_spent,u1_0.google_subject,u1_0.is_active,u1_0.password,r1_0.user_id,r1_1.id",
+        "calls": 156914,
+        "total_ms": 23718.22,
+        "mean_ms": 0.151,
+        "max_ms": 48.87,
+        "rows": 156914,
+        "shared_blks_hit": 1726054,
+        "shared_blks_read": 0
+      },
+      {
+        "query": "SELECT p.id FROM products p JOIN brands b ON b.id = p.brand_id\nJOIN categories c ON c.id = p.category_id\nJOIN product_variants v ON v.product_id = p.id\nWHERE p.is_active AND c.is_active AND v.is_active\n AND STRPOS(LOWER(CONCAT_WS($4, p.name",
+        "calls": 24419,
+        "total_ms": 23105.71,
+        "mean_ms": 0.946,
+        "max_ms": 34.55,
+        "rows": 302242,
+        "shared_blks_hit": 1621107,
+        "shared_blks_read": 0
+      },
+      {
+        "query": "update product_variants pv1_0 set stock_quantity=(pv1_0.stock_quantity-$1),version=(pv1_0.version+$5) where pv1_0.id=$2 and $3>$6 and pv1_0.stock_quantity>=$4 and pv1_0.is_active=$7 and exists(select p1_0.id from products p1_0 join categori",
+        "calls": 5255,
+        "total_ms": 19486.05,
+        "mean_ms": 3.708,
+        "max_ms": 638.79,
+        "rows": 5255,
+        "shared_blks_hit": 118959,
+        "shared_blks_read": 0
+      },
+      {
+        "query": "select pv1_0.id,pv1_0.color_id,pv1_0.discount_price,pv1_0.is_active,pv1_0.price,pv1_0.product_id,p1_0.id,p1_0.battery,p1_0.brand_id,p1_0.category_id,p1_0.cpu,p1_0.created_at,p1_0.description,p1_0.display,p1_0.gpu,p1_0.is_active,p1_0.name,p1",
+        "calls": 16395,
+        "total_ms": 17256.94,
+        "mean_ms": 1.053,
+        "max_ms": 29.25,
+        "rows": 3377370,
+        "shared_blks_hit": 6950029,
+        "shared_blks_read": 0
+      },
+      {
+        "query": "select o1_0.id,o1_0.carrier_name,c1_0.id,c1_0.code,c1_0.created_at,c1_0.discount_type,c1_0.discount_value,c1_0.expires_at,c1_0.max_discount_amount,c1_0.min_order_value,c1_0.per_user_limit,c1_0.updated_at,c1_0.usage_limit,c1_0.used_count,o1_",
+        "calls": 25768,
+        "total_ms": 17244.0,
+        "mean_ms": 0.669,
+        "max_ms": 45.93,
+        "rows": 256491,
+        "shared_blks_hit": 2750151,
+        "shared_blks_read": 0
+      },
+      {
+        "query": "SELECT COUNT(DISTINCT p.id) FROM products p JOIN brands b ON b.id = p.brand_id\nJOIN categories c ON c.id = p.category_id\nJOIN product_variants v ON v.product_id = p.id\nWHERE p.is_active AND c.is_active AND v.is_active",
+        "calls": 28985,
+        "total_ms": 11613.61,
+        "mean_ms": 0.401,
+        "max_ms": 20.37,
+        "rows": 28985,
+        "shared_blks_hit": 712192,
+        "shared_blks_read": 0
+      },
+      {
+        "query": "select distinct p1_0.id,p1_0.battery,p1_0.brand_id,b1_0.id,b1_0.logo_url,b1_0.name,b1_0.slug,p1_0.category_id,c1_0.id,c1_0.image_url,c1_0.is_active,c1_0.name,c1_0.slug,p1_0.cpu,p1_0.created_at,p1_0.description,p1_0.display,p1_0.gpu,i1_0.pro",
+        "calls": 25031,
+        "total_ms": 9573.82,
+        "mean_ms": 0.382,
+        "max_ms": 26.93,
+        "rows": 167458,
+        "shared_blks_hit": 827406,
+        "shared_blks_read": 0
+      },
+      {
+        "query": "select pv1_0.id,pv1_0.color_id,pv1_0.discount_price,pv1_0.is_active,pv1_0.price,pv1_0.product_id,pv1_0.ram,pv1_0.rom,pv1_0.sku,pv1_0.stock_quantity,pv1_0.version from product_variants pv1_0 where pv1_0.id=$1 for no key update of pv1_0",
+        "calls": 2673,
+        "total_ms": 8724.6,
+        "mean_ms": 3.264,
+        "max_ms": 339.38,
+        "rows": 2673,
+        "shared_blks_hit": 12077,
+        "shared_blks_read": 0
+      },
+      {
+        "query": "BEGIN READ ONLY",
+        "calls": 372659,
+        "total_ms": 5562.43,
+        "mean_ms": 0.015,
+        "max_ms": 18.42,
+        "rows": 0,
+        "shared_blks_hit": 0,
+        "shared_blks_read": 0
+      },
+      {
+        "query": "SELECT p.id FROM products p JOIN brands b ON b.id = p.brand_id\nJOIN categories c ON c.id = p.category_id\nJOIN product_variants v ON v.product_id = p.id\nWHERE p.is_active AND c.is_active AND v.is_active\n GROUP BY p.id ORDER BY p.id DESC LIMI",
+        "calls": 28985,
+        "total_ms": 5467.49,
+        "mean_ms": 0.189,
+        "max_ms": 6.38,
+        "rows": 695640,
+        "shared_blks_hit": 1458795,
+        "shared_blks_read": 0
+      },
+      {
+        "query": "SELECT product_id, AVG(rating), COUNT(*) FROM reviews WHERE product_id IN ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24) GROUP BY product_id",
+        "calls": 40865,
+        "total_ms": 5222.52,
+        "mean_ms": 0.128,
+        "max_ms": 9.91,
+        "rows": 971798,
+        "shared_blks_hit": 414542,
+        "shared_blks_read": 0
+      },
+      {
+        "query": "select i1_0.product_id,i1_0.id,i1_0.image_url,i1_0.is_primary from product_images i1_0 where i1_0.product_id=$1 order by i1_0.is_primary desc,i1_0.id",
+        "calls": 68914,
+        "total_ms": 3451.78,
+        "mean_ms": 0.05,
+        "max_ms": 5.33,
+        "rows": 68914,
+        "shared_blks_hit": 206771,
+        "shared_blks_read": 0
+      },
+      {
+        "query": "SELECT DISTINCT v.ram FROM products p JOIN brands b ON b.id = p.brand_id\nJOIN categories c ON c.id = p.category_id\nJOIN product_variants v ON v.product_id = p.id\nWHERE p.is_active AND c.is_active AND v.is_active\n AND v.ram IS NOT NULL AND v",
+        "calls": 7207,
+        "total_ms": 3329.37,
+        "mean_ms": 0.462,
+        "max_ms": 8.33,
+        "rows": 50449,
+        "shared_blks_hit": 173553,
+        "shared_blks_read": 0
+      },
+      {
+        "query": "select p1_0.order_id,p1_0.id,p1_0.amount,p1_0.created_at,p1_0.merchant_txn_ref,p1_0.payment_url,p1_0.provider,p1_0.requires_review,p1_0.status,p1_0.transaction_no,p1_0.updated_at,p1_0.vnp_create_date,p1_0.vnp_pay_date,p1_0.vnp_queried_at fr",
+        "calls": 35145,
+        "total_ms": 3152.99,
+        "mean_ms": 0.09,
+        "max_ms": 11.71,
+        "rows": 300826,
+        "shared_blks_hit": 570993,
+        "shared_blks_read": 0
+      },
+      {
+        "query": "SELECT DISTINCT v.rom FROM products p JOIN brands b ON b.id = p.brand_id\nJOIN categories c ON c.id = p.category_id\nJOIN product_variants v ON v.product_id = p.id\nWHERE p.is_active AND c.is_active AND v.is_active\n AND v.rom IS NOT NULL AND v",
+        "calls": 7207,
+        "total_ms": 2967.9,
+        "mean_ms": 0.412,
+        "max_ms": 20.61,
+        "rows": 50449,
+        "shared_blks_hit": 173548,
+        "shared_blks_read": 0
+      },
+      {
+        "query": "select p1_0.id,p1_0.battery,p1_0.brand_id,b1_0.id,b1_0.logo_url,b1_0.name,b1_0.slug,p1_0.category_id,c1_0.id,c1_0.image_url,c1_0.is_active,c1_0.name,c1_0.slug,p1_0.cpu,p1_0.created_at,p1_0.description,p1_0.display,p1_0.gpu,p1_0.is_active,p1",
+        "calls": 29059,
+        "total_ms": 2922.17,
+        "mean_ms": 0.101,
+        "max_ms": 10.19,
+        "rows": 58586,
+        "shared_blks_hit": 206372,
+        "shared_blks_read": 0
+      },
+      {
+        "query": "insert into cart_items (cart_id,product_id,quantity) values ($1,$2,$3)\nRETURNING *",
+        "calls": 12940,
+        "total_ms": 2666.8,
+        "mean_ms": 0.206,
+        "max_ms": 10.97,
+        "rows": 12940,
+        "shared_blks_hit": 203239,
+        "shared_blks_read": 5
+      },
+      {
+        "query": "select c1_0.user_id,c1_0.avatar_url,c1_0.email,c1_0.email_verified_at,c1_0.full_name,c1_0.level,c1_0.loyalty_points,c1_0.phone,c1_0.total_spent from customers c1_0 where c1_0.user_id=$1",
+        "calls": 60626,
+        "total_ms": 2572.73,
+        "mean_ms": 0.042,
+        "max_ms": 16.86,
+        "rows": 60626,
+        "shared_blks_hit": 242504,
+        "shared_blks_read": 0
+      },
+      {
+        "query": "SELECT COALESCE(MAX(COALESCE(v.discount_price, v.price)), $1) FROM products p JOIN brands b ON b.id = p.brand_id\nJOIN categories c ON c.id = p.category_id\nJOIN product_variants v ON v.product_id = p.id\nWHERE p.is_active AND c.is_active AND ",
+        "calls": 7207,
+        "total_ms": 2402.18,
+        "mean_ms": 0.333,
+        "max_ms": 16.91,
+        "rows": 7207,
+        "shared_blks_hit": 173548,
+        "shared_blks_read": 0
+      },
+      {
+        "query": "insert into order_histories (created_at,description,order_id,status,user_id) values ($1,$2,$3,$4,$5)\nRETURNING *",
+        "calls": 10411,
+        "total_ms": 2123.26,
+        "mean_ms": 0.204,
+        "max_ms": 8.72,
+        "rows": 10411,
+        "shared_blks_hit": 190753,
+        "shared_blks_read": 0
+      },
+      {
+        "query": "insert into stock_movements (created_at,user_id,movement_type,note,product_variant_id,quantity,reference_id,reference_type) values ($1,$2,$3,$4,$5,$6,$7,$8)\nRETURNING *",
+        "calls": 7928,
+        "total_ms": 1855.53,
+        "mean_ms": 0.234,
+        "max_ms": 16.91,
+        "rows": 7928,
+        "shared_blks_hit": 177060,
+        "shared_blks_read": 6
+      }
+    ],
+    "tables": [
+      {
+        "relname": "users",
+        "seq_scan": 244389,
+        "seq_tup_read": 47980306,
+        "idx_scan": 4758,
+        "idx_tup_fetch": 4758,
+        "n_live_tup": 0,
+        "n_dead_tup": 0
+      },
+      {
+        "relname": "categories",
+        "seq_scan": 236939,
+        "seq_tup_read": 1342509,
+        "idx_scan": 358907,
+        "idx_tup_fetch": 358907,
+        "n_live_tup": 0,
+        "n_dead_tup": 0
+      },
+      {
+        "relname": "brands",
+        "seq_scan": 222453,
+        "seq_tup_read": 2440918,
+        "idx_scan": 673306,
+        "idx_tup_fetch": 673306,
+        "n_live_tup": 0,
+        "n_dead_tup": 0
+      },
+      {
+        "relname": "customers",
+        "seq_scan": 217616,
+        "seq_tup_read": 46134590,
+        "idx_scan": 467,
+        "idx_tup_fetch": 911,
+        "n_live_tup": 0,
+        "n_dead_tup": 0
+      },
+      {
+        "relname": "user_roles",
+        "seq_scan": 162604,
+        "seq_tup_read": 34472048,
+        "idx_scan": 356,
+        "idx_tup_fetch": 356,
+        "n_live_tup": 0,
+        "n_dead_tup": 0
+      },
+      {
+        "relname": "product_variants",
+        "seq_scan": 158982,
+        "seq_tup_read": 65659566,
+        "idx_scan": 563219,
+        "idx_tup_fetch": 18742911,
+        "n_live_tup": 413,
+        "n_dead_tup": 68
+      },
+      {
+        "relname": "product_images",
+        "seq_scan": 146736,
+        "seq_tup_read": 29493936,
+        "idx_scan": 12470,
+        "idx_tup_fetch": 22408,
+        "n_live_tup": 0,
+        "n_dead_tup": 0
+      },
+      {
+        "relname": "colors",
+        "seq_scan": 141975,
+        "seq_tup_read": 1103191,
+        "idx_scan": 192754,
+        "idx_tup_fetch": 192754,
+        "n_live_tup": 0,
+        "n_dead_tup": 0
+      },
+      {
+        "relname": "products",
+        "seq_scan": 99582,
+        "seq_tup_read": 20015982,
+        "idx_scan": 3856979,
+        "idx_tup_fetch": 10032103,
+        "n_live_tup": 0,
+        "n_dead_tup": 0
+      },
+      {
+        "relname": "carts",
+        "seq_scan": 46892,
+        "seq_tup_read": 8134153,
+        "idx_scan": 540,
+        "idx_tup_fetch": 540,
+        "n_live_tup": 0,
+        "n_dead_tup": 0
+      },
+      {
+        "relname": "coupons",
+        "seq_scan": 46589,
+        "seq_tup_read": 698835,
+        "idx_scan": 3730,
+        "idx_tup_fetch": 3730,
+        "n_live_tup": 15,
+        "n_dead_tup": 8
+      },
+      {
+        "relname": "order_items",
+        "seq_scan": 24173,
+        "seq_tup_read": 76125858,
+        "idx_scan": 99341,
+        "idx_tup_fetch": 95729,
+        "n_live_tup": 5764,
+        "n_dead_tup": 0
+      },
+      {
+        "relname": "cart_items",
+        "seq_scan": 6950,
+        "seq_tup_read": 391781,
+        "idx_scan": 42699,
+        "idx_tup_fetch": 57724,
+        "n_live_tup": 317,
+        "n_dead_tup": 139
+      },
+      {
+        "relname": "roles",
+        "seq_scan": 5729,
+        "seq_tup_read": 11458,
+        "idx_scan": 156875,
+        "idx_tup_fetch": 156875,
+        "n_live_tup": 0,
+        "n_dead_tup": 0
+      },
+      {
+        "relname": "reviews",
+        "seq_scan": 4477,
+        "seq_tup_read": 4530724,
+        "idx_scan": 143122,
+        "idx_tup_fetch": 5082529,
+        "n_live_tup": 0,
+        "n_dead_tup": 0
+      },
+      {
+        "relname": "login_history",
+        "seq_scan": 184,
+        "seq_tup_read": 6655,
+        "idx_scan": 1260,
+        "idx_tup_fetch": 439,
+        "n_live_tup": 730,
+        "n_dead_tup": 0
+      },
+      {
+        "relname": "shedlock",
+        "seq_scan": 42,
+        "seq_tup_read": 42,
+        "idx_scan": 0,
+        "idx_tup_fetch": 0,
+        "n_live_tup": 0,
+        "n_dead_tup": 42
+      },
+      {
+        "relname": "orders",
+        "seq_scan": 27,
+        "seq_tup_read": 30942,
+        "idx_scan": 236615,
+        "idx_tup_fetch": 63089949,
+        "n_live_tup": 5764,
+        "n_dead_tup": 1197
+      },
+      {
+        "relname": "notifications",
+        "seq_scan": 1,
+        "seq_tup_read": 500,
+        "idx_scan": 31667,
+        "idx_tup_fetch": 43083,
+        "n_live_tup": 500,
+        "n_dead_tup": 0
+      },
+      {
+        "relname": "flyway_schema_history",
+        "seq_scan": 0,
+        "seq_tup_read": 0,
+        "idx_scan": 0,
+        "idx_tup_fetch": 0,
+        "n_live_tup": 0,
+        "n_dead_tup": 0
+      },
+      {
+        "relname": "suppliers",
+        "seq_scan": 0,
+        "seq_tup_read": 0,
+        "idx_scan": 0,
+        "idx_tup_fetch": 0,
+        "n_live_tup": 0,
+        "n_dead_tup": 0
+      },
+      {
+        "relname": "wishlists",
+        "seq_scan": 0,
+        "seq_tup_read": 0,
+        "idx_scan": 0,
+        "idx_tup_fetch": 0,
+        "n_live_tup": 0,
+        "n_dead_tup": 0
+      },
+      {
+        "relname": "refresh_tokens",
+        "seq_scan": 0,
+        "seq_tup_read": 0,
+        "idx_scan": 0,
+        "idx_tup_fetch": 0,
+        "n_live_tup": 731,
+        "n_dead_tup": 2
+      },
+      {
+        "relname": "vector_store",
+        "seq_scan": 0,
+        "seq_tup_read": 0,
+        "idx_scan": 0,
+        "idx_tup_fetch": 0,
+        "n_live_tup": 0,
+        "n_dead_tup": 0
+      },
+      {
+        "relname": "order_histories",
+        "seq_scan": 0,
+        "seq_tup_read": 0,
+        "idx_scan": 0,
+        "idx_tup_fetch": 0,
+        "n_live_tup": 10921,
+        "n_dead_tup": 0
+      }
+    ],
+    "indexes": [
+      {
+        "relname": "products",
+        "indexrelname": "products_pkey",
+        "idx_scan": 3856979,
+        "idx_tup_read": 10032103,
+        "idx_tup_fetch": 10032103,
+        "idx_size": "16 kB"
+      },
+      {
+        "relname": "brands",
+        "indexrelname": "brands_pkey",
+        "idx_scan": 673306,
+        "idx_tup_read": 673306,
+        "idx_tup_fetch": 673306,
+        "idx_size": "16 kB"
+      },
+      {
+        "relname": "product_variants",
+        "indexrelname": "product_variants_pkey",
+        "idx_scan": 412572,
+        "idx_tup_read": 7457763,
+        "idx_tup_fetch": 7142970,
+        "idx_size": "32 kB"
+      },
+      {
+        "relname": "categories",
+        "indexrelname": "categories_pkey",
+        "idx_scan": 358907,
+        "idx_tup_read": 358908,
+        "idx_tup_fetch": 358907,
+        "idx_size": "16 kB"
+      },
+      {
+        "relname": "orders",
+        "indexrelname": "orders_pkey",
+        "idx_scan": 200952,
+        "idx_tup_read": 62582164,
+        "idx_tup_fetch": 62537327,
+        "idx_size": "144 kB"
+      },
+      {
+        "relname": "colors",
+        "indexrelname": "colors_pkey",
+        "idx_scan": 192754,
+        "idx_tup_read": 192754,
+        "idx_tup_fetch": 192754,
+        "idx_size": "16 kB"
+      },
+      {
+        "relname": "roles",
+        "indexrelname": "roles_pkey",
+        "idx_scan": 156875,
+        "idx_tup_read": 156875,
+        "idx_tup_fetch": 156875,
+        "idx_size": "16 kB"
+      },
+      {
+        "relname": "payments",
+        "indexrelname": "idx_payments_order_created_at",
+        "idx_scan": 152062,
+        "idx_tup_read": 324941,
+        "idx_tup_fetch": 312147,
+        "idx_size": "200 kB"
+      },
+      {
+        "relname": "product_variants",
+        "indexrelname": "idx_product_variants_product_id",
+        "idx_scan": 150647,
+        "idx_tup_read": 11842150,
+        "idx_tup_fetch": 11599941,
+        "idx_size": "16 kB"
+      },
+      {
+        "relname": "reviews",
+        "indexrelname": "idx_reviews_product_created_at",
+        "idx_scan": 142830,
+        "idx_tup_read": 5082237,
+        "idx_tup_fetch": 555,
+        "idx_size": "56 kB"
+      },
+      {
+        "relname": "order_items",
+        "indexrelname": "idx_order_items_order_id",
+        "idx_scan": 91923,
+        "idx_tup_read": 91923,
+        "idx_tup_fetch": 91160,
+        "idx_size": "144 kB"
+      },
+      {
+        "relname": "notifications",
+        "indexrelname": "idx_notifications_unread",
+        "idx_scan": 31665,
+        "idx_tup_read": 43079,
+        "idx_tup_fetch": 42896,
+        "idx_size": "16 kB"
+      },
+      {
+        "relname": "orders",
+        "indexrelname": "idx_orders_user_created_at",
+        "idx_scan": 31134,
+        "idx_tup_read": 1428161,
+        "idx_tup_fetch": 387988,
+        "idx_size": "256 kB"
+      },
+      {
+        "relname": "cart_items",
+        "indexrelname": "uk_cart_items_cart_product",
+        "idx_scan": 29693,
+        "idx_tup_read": 100551,
+        "idx_tup_fetch": 699,
+        "idx_size": "40 kB"
+      },
+      {
+        "relname": "product_images",
+        "indexrelname": "idx_product_images_product_id",
+        "idx_scan": 12470,
+        "idx_tup_read": 22408,
+        "idx_tup_fetch": 2532,
+        "idx_size": "16 kB"
+      },
+      {
+        "relname": "cart_items",
+        "indexrelname": "cart_items_pkey",
+        "idx_scan": 12252,
+        "idx_tup_read": 12255,
+        "idx_tup_fetch": 12252,
+        "idx_size": "152 kB"
+      },
+      {
+        "relname": "payments",
+        "indexrelname": "payments_pkey",
+        "idx_scan": 7734,
+        "idx_tup_read": 10198,
+        "idx_tup_fetch": 7734,
+        "idx_size": "168 kB"
+      },
+      {
+        "relname": "payments",
+        "indexrelname": "uk_payments_merchant_txn_ref",
+        "idx_scan": 5260,
+        "idx_tup_read": 9015,
+        "idx_tup_fetch": 5260,
+        "idx_size": "136 kB"
+      },
+      {
+        "relname": "users",
+        "indexrelname": "users_pkey",
+        "idx_scan": 4758,
+        "idx_tup_read": 4758,
+        "idx_tup_fetch": 4758,
+        "idx_size": "16 kB"
+      },
+      {
+        "relname": "orders",
+        "indexrelname": "idx_orders_user_pending",
+        "idx_scan": 4508,
+        "idx_tup_read": 14676,
+        "idx_tup_fetch": 213,
+        "idx_size": "16 kB"
+      },
+      {
+        "relname": "order_items",
+        "indexrelname": "idx_order_items_variant",
+        "idx_scan": 3754,
+        "idx_tup_read": 3754,
+        "idx_tup_fetch": 2331,
+        "idx_size": "64 kB"
+      },
+      {
+        "relname": "coupons",
+        "indexrelname": "coupons_pkey",
+        "idx_scan": 3730,
+        "idx_tup_read": 3730,
+        "idx_tup_fetch": 3730,
+        "idx_size": "16 kB"
+      },
+      {
+        "relname": "order_items",
+        "indexrelname": "idx_order_items_product_id",
+        "idx_scan": 3664,
+        "idx_tup_read": 3664,
+        "idx_tup_fetch": 2238,
+        "idx_size": "72 kB"
+      },
+      {
+        "relname": "payments",
+        "indexrelname": "uk_payments_transaction_no",
+        "idx_scan": 2630,
+        "idx_tup_read": 0,
+        "idx_tup_fetch": 0,
+        "idx_size": "96 kB"
+      },
+      {
+        "relname": "cart_items",
+        "indexrelname": "idx_cart_items_product_id",
+        "idx_scan": 754,
+        "idx_tup_read": 1104,
+        "idx_tup_fetch": 582,
+        "idx_size": "48 kB"
+      },
+      {
+        "relname": "login_history",
+        "indexrelname": "idx_login_history_user_device",
+        "idx_scan": 614,
+        "idx_tup_read": 0,
+        "idx_tup_fetch": 0,
+        "idx_size": "104 kB"
+      },
+      {
+        "relname": "carts",
+        "indexrelname": "carts_pkey",
+        "idx_scan": 540,
+        "idx_tup_read": 540,
+        "idx_tup_fetch": 540,
+        "idx_size": "16 kB"
+      },
+      {
+        "relname": "customers",
+        "indexrelname": "customers_pkey",
+        "idx_scan": 467,
+        "idx_tup_read": 912,
+        "idx_tup_fetch": 911,
+        "idx_size": "16 kB"
+      },
+      {
+        "relname": "login_history",
+        "indexrelname": "idx_login_history_user_login_at",
+        "idx_scan": 429,
+        "idx_tup_read": 326,
+        "idx_tup_fetch": 326,
+        "idx_size": "56 kB"
+      },
+      {
+        "relname": "user_roles",
+        "indexrelname": "user_roles_pkey",
+        "idx_scan": 356,
+        "idx_tup_read": 356,
+        "idx_tup_fetch": 356,
+        "idx_size": "16 kB"
+      },
+      {
+        "relname": "reviews",
+        "indexrelname": "idx_reviews_user_created_at",
+        "idx_scan": 292,
+        "idx_tup_read": 292,
+        "idx_tup_fetch": 292,
+        "idx_size": "56 kB"
+      },
+      {
+        "relname": "login_history",
+        "indexrelname": "idx_login_history_user_ip",
+        "idx_scan": 217,
+        "idx_tup_read": 113,
+        "idx_tup_fetch": 113,
+        "idx_size": "40 kB"
+      },
+      {
+        "relname": "orders",
+        "indexrelname": "idx_orders_pending_payment_expires_at",
+        "idx_scan": 21,
+        "idx_tup_read": 51,
+        "idx_tup_fetch": 51,
+        "idx_size": "48 kB"
+      },
+      {
+        "relname": "notifications",
+        "indexrelname": "idx_notifications_inbox",
+        "idx_scan": 1,
+        "idx_tup_read": 4,
+        "idx_tup_fetch": 2,
+        "idx_size": "56 kB"
+      },
+      {
+        "relname": "notifications",
+        "indexrelname": "idx_notifications_user_is_read",
+        "idx_scan": 1,
+        "idx_tup_read": 2,
+        "idx_tup_fetch": 0,
+        "idx_size": "40 kB"
+      },
+      {
+        "relname": "products",
+        "indexrelname": "idx_products_category_id",
+        "idx_scan": 0,
+        "idx_tup_read": 0,
+        "idx_tup_fetch": 0,
+        "idx_size": "16 kB"
+      },
+      {
+        "relname": "products",
+        "indexrelname": "idx_products_brand_id",
+        "idx_scan": 0,
+        "idx_tup_read": 0,
+        "idx_tup_fetch": 0,
+        "idx_size": "16 kB"
+      },
+      {
+        "relname": "wishlists",
+        "indexrelname": "uk_wishlists_user_product",
+        "idx_scan": 0,
+        "idx_tup_read": 0,
+        "idx_tup_fetch": 0,
+        "idx_size": "16 kB"
+      },
+      {
+        "relname": "wishlists",
+        "indexrelname": "wishlists_pkey",
+        "idx_scan": 0,
+        "idx_tup_read": 0,
+        "idx_tup_fetch": 0,
+        "idx_size": "16 kB"
+      },
+      {
+        "relname": "products",
+        "indexrelname": "products_slug_key",
+        "idx_scan": 0,
+        "idx_tup_read": 0,
+        "idx_tup_fetch": 0,
+        "idx_size": "32 kB"
+      }
+    ]
+  }
+}

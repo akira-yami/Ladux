@@ -1,0 +1,186 @@
+{
+  "total_files": 52,
+  "total_raw_kb": 14087.78,
+  "assets_js_raw_kb": 1119.3,
+  "assets_js_gzip_kb": 334.7,
+  "assets_css_raw_kb": 185.05,
+  "assets_css_gzip_kb": 32.69,
+  "public_uploads_raw_kb": 10484.61,
+  "top_25": [
+    {
+      "path": "uploads/avatar/chatbot/avatar_chatbot.png",
+      "raw_bytes": 2291743,
+      "raw_kb": 2238.03,
+      "gzip_bytes": null,
+      "gzip_kb": null
+    },
+    {
+      "path": "uploads/banners/banner_slide2.png",
+      "raw_bytes": 2062035,
+      "raw_kb": 2013.71,
+      "gzip_bytes": null,
+      "gzip_kb": null
+    },
+    {
+      "path": "uploads/banners/banner_slide3.png",
+      "raw_bytes": 1974563,
+      "raw_kb": 1928.28,
+      "gzip_bytes": null,
+      "gzip_kb": null
+    },
+    {
+      "path": "uploads/banners/banner_slide4.png",
+      "raw_bytes": 1784109,
+      "raw_kb": 1742.29,
+      "gzip_bytes": null,
+      "gzip_kb": null
+    },
+    {
+      "path": "uploads/banners/banner_slide1.png",
+      "raw_bytes": 1696039,
+      "raw_kb": 1656.29,
+      "gzip_bytes": null,
+      "gzip_kb": null
+    },
+    {
+      "path": "favicon.ico",
+      "raw_bytes": 927755,
+      "raw_kb": 906.01,
+      "gzip_bytes": null,
+      "gzip_kb": null
+    },
+    {
+      "path": "favicon.png",
+      "raw_bytes": 927755,
+      "raw_kb": 906.01,
+      "gzip_bytes": null,
+      "gzip_kb": null
+    },
+    {
+      "path": "uploads/logo_shop/logo_shop_1.png",
+      "raw_bytes": 927755,
+      "raw_kb": 906.01,
+      "gzip_bytes": null,
+      "gzip_kb": null
+    },
+    {
+      "path": "assets/index-d2n9jNWF.js",
+      "raw_bytes": 497413,
+      "raw_kb": 485.75,
+      "gzip_bytes": 157423,
+      "gzip_kb": 153.73
+    },
+    {
+      "path": "assets/AdminApp-S-hit3GT.js",
+      "raw_bytes": 453339,
+      "raw_kb": 442.71,
+      "gzip_bytes": 124189,
+      "gzip_kb": 121.28
+    },
+    {
+      "path": "assets/InterVariable-DiVDrmQJ.woff2",
+      "raw_bytes": 352240,
+      "raw_kb": 343.98,
+      "gzip_bytes": null,
+      "gzip_kb": null
+    },
+    {
+      "path": "assets/index-JBRa5zSm.css",
+      "raw_bytes": 164471,
+      "raw_kb": 160.62,
+      "gzip_bytes": 27613,
+      "gzip_kb": 26.97
+    },
+    {
+      "path": "assets/hero-CoSXp9xq.webp",
+      "raw_bytes": 88764,
+      "raw_kb": 86.68,
+      "gzip_bytes": null,
+      "gzip_kb": null
+    },
+    {
+      "path": "assets/operations-DzuX_I4A.webp",
+      "raw_bytes": 55880,
+      "raw_kb": 54.57,
+      "gzip_bytes": null,
+      "gzip_kb": null
+    },
+    {
+      "path": "assets/AccountView-C_u34mCH.js",
+      "raw_bytes": 47753,
+      "raw_kb": 46.63,
+      "gzip_bytes": 9602,
+      "gzip_kb": 9.38
+    },
+    {
+      "path": "assets/OrdersView-BLfJRLU2.js",
+      "raw_bytes": 21746,
+      "raw_kb": 21.24,
+      "gzip_bytes": 6208,
+      "gzip_kb": 6.06
+    },
+    {
+      "path": "assets/CheckoutView-wNB25dVW.js",
+      "raw_bytes": 19067,
+      "raw_kb": 18.62,
+      "gzip_bytes": 5444,
+      "gzip_kb": 5.32
+    },
+    {
+      "path": "assets/SmartFitWizard-CuXOHX6l.js",
+      "raw_bytes": 15682,
+      "raw_kb": 15.31,
+      "gzip_bytes": 5000,
+      "gzip_kb": 4.88
+    },
+    {
+      "path": "assets/AdminApp-DnAlrG1T.css",
+      "raw_bytes": 14318,
+      "raw_kb": 13.98,
+      "gzip_bytes": 3294,
+      "gzip_kb": 3.22
+    },
+    {
+      "path": "assets/AllProductsView-DM2qqbx9.js",
+      "raw_bytes": 13429,
+      "raw_kb": 13.11,
+      "gzip_bytes": 4079,
+      "gzip_kb": 3.98
+    },
+    {
+      "path": "assets/ProductDetailView-CS37qUfT.js",
+      "raw_bytes": 13391,
+      "raw_kb": 13.08,
+      "gzip_bytes": 4315,
+      "gzip_kb": 4.21
+    },
+    {
+      "path": "assets/ProductStoreView-B6knqSS4.js",
+      "raw_bytes": 12989,
+      "raw_kb": 12.68,
+      "gzip_bytes": 4804,
+      "gzip_kb": 4.69
+    },
+    {
+      "path": "assets/SmartFitWizard-u14Stqol.css",
+      "raw_bytes": 10705,
+      "raw_kb": 10.45,
+      "gzip_bytes": 2564,
+      "gzip_kb": 2.5
+    },
+    {
+      "path": "assets/CartView-Cl1nqCsX.js",
+      "raw_bytes": 6910,
+      "raw_kb": 6.75,
+      "gzip_bytes": 2212,
+      "gzip_kb": 2.16
+    },
+    {
+      "path": "assets/VNPayReturnView-2Oo1C-Fq.js",
+      "raw_bytes": 5917,
+      "raw_kb": 5.78,
+      "gzip_bytes": 2408,
+      "gzip_kb": 2.35
+    }
+  ]
+}

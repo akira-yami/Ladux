@@ -1,0 +1,243 @@
+﻿=== 1. PublicCatalog STRPOS(CONCAT_WS(...)) Full-Scan Search ===
+                                                                QUERY PLAN                                                                
+------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=44.73..44.79 rows=24 width=12) (actual time=1.372..1.379 rows=24 loops=1)
+   Buffers: shared hit=33
+   ->  Sort  (cost=44.73..44.90 rows=67 width=12) (actual time=1.369..1.374 rows=24 loops=1)
+         Sort Key: p.created_at DESC, p.id DESC
+         Sort Method: top-N heapsort  Memory: 26kB
+         Buffers: shared hit=33
+         ->  Hash Semi Join  (cost=24.70..42.86 rows=67 width=12) (actual time=0.360..1.287 rows=113 loops=1)
+               Hash Cond: (p.id = v.product_id)
+               Join Filter: (strpos(lower(concat_ws(' '::text, p.name, p.cpu, p.gpu, b.name, c.name, v.ram, v.rom)), 'rtx'::text) > 0)
+               Rows Removed by Join Filter: 187
+               Buffers: shared hit=27
+               ->  Hash Join  (cost=2.41..18.04 rows=201 width=110) (actual time=0.083..0.307 rows=201 loops=1)
+                     Hash Cond: (p.category_id = c.id)
+                     Buffers: shared hit=14
+                     ->  Hash Join  (cost=1.27..16.00 rows=201 width=96) (actual time=0.038..0.205 rows=201 loops=1)
+                           Hash Cond: (p.brand_id = b.id)
+                           Buffers: shared hit=13
+                           ->  Seq Scan on products p  (cost=0.00..14.01 rows=201 width=95) (actual time=0.004..0.116 rows=201 loops=1)
+                                 Filter: is_active
+                                 Buffers: shared hit=12
+                           ->  Hash  (cost=1.12..1.12 rows=12 width=9) (actual time=0.011..0.012 rows=12 loops=1)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                 Buffers: shared hit=1
+                                 ->  Seq Scan on brands b  (cost=0.00..1.12 rows=12 width=9) (actual time=0.003..0.005 rows=12 loops=1)
+                                       Buffers: shared hit=1
+                     ->  Hash  (cost=1.06..1.06 rows=6 width=22) (actual time=0.031..0.032 rows=6 loops=1)
+                           Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                           Buffers: shared hit=1
+                           ->  Seq Scan on categories c  (cost=0.00..1.06 rows=6 width=22) (actual time=0.011..0.013 rows=6 loops=1)
+                                 Filter: is_active
+                                 Buffers: shared hit=1
+               ->  Hash  (cost=17.13..17.13 rows=413 width=17) (actual time=0.227..0.227 rows=413 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 29kB
+                     Buffers: shared hit=13
+                     ->  Seq Scan on product_variants v  (cost=0.00..17.13 rows=413 width=17) (actual time=0.005..0.128 rows=413 loops=1)
+                           Filter: is_active
+                           Buffers: shared hit=13
+ Planning:
+   Buffers: shared hit=460 dirtied=5
+ Planning Time: 21.796 ms
+ Execution Time: 1.495 ms
+(41 rows)
+
+=== 2. PublicCatalog order=rating Correlated Subquery ===
+                                                                            QUERY PLAN                                                                             
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=3211.05..3211.11 rows=24 width=44) (actual time=2.710..2.722 rows=24 loops=1)
+   Buffers: shared hit=1431
+   ->  Sort  (cost=3211.05..3211.56 rows=201 width=44) (actual time=2.706..2.715 rows=24 loops=1)
+         Sort Key: (COALESCE((SubPlan 1), '0'::numeric)) DESC, p.created_at DESC, p.id DESC
+         Sort Method: top-N heapsort  Memory: 27kB
+         Buffers: shared hit=1431
+         ->  Hash Join  (cost=23.82..3205.44 rows=201 width=44) (actual time=0.359..2.416 rows=201 loops=1)
+               Hash Cond: (p.id = v.product_id)
+               Buffers: shared hit=1428
+               ->  Hash Join  (cost=1.14..16.05 rows=201 width=12) (actual time=0.036..0.231 rows=201 loops=1)
+                     Hash Cond: (p.category_id = c.id)
+                     Buffers: shared hit=13
+                     ->  Seq Scan on products p  (cost=0.00..14.01 rows=201 width=16) (actual time=0.015..0.142 rows=201 loops=1)
+                           Filter: is_active
+                           Buffers: shared hit=12
+                     ->  Hash  (cost=1.06..1.06 rows=6 width=4) (actual time=0.010..0.010 rows=6 loops=1)
+                           Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                           Buffers: shared hit=1
+                           ->  Seq Scan on categories c  (cost=0.00..1.06 rows=6 width=4) (actual time=0.004..0.006 rows=6 loops=1)
+                                 Filter: is_active
+                                 Buffers: shared hit=1
+               ->  Hash  (cost=20.17..20.17 rows=201 width=4) (actual time=0.241..0.242 rows=201 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 16kB
+                     Buffers: shared hit=13
+                     ->  HashAggregate  (cost=18.16..20.17 rows=201 width=4) (actual time=0.185..0.211 rows=201 loops=1)
+                           Group Key: v.product_id
+                           Batches: 1  Memory Usage: 48kB
+                           Buffers: shared hit=13
+                           ->  Seq Scan on product_variants v  (cost=0.00..17.13 rows=413 width=4) (actual time=0.004..0.087 rows=413 loops=1)
+                                 Filter: is_active
+                                 Buffers: shared hit=13
+               SubPlan 1
+                 ->  Aggregate  (cost=15.73..15.74 rows=1 width=32) (actual time=0.008..0.008 rows=1 loops=201)
+                       Buffers: shared hit=1402
+                       ->  Bitmap Heap Scan on reviews r  (cost=4.31..15.72 rows=5 width=4) (actual time=0.003..0.006 rows=5 loops=201)
+                             Recheck Cond: (product_id = p.id)
+                             Heap Blocks: exact=1000
+                             Buffers: shared hit=1402
+                             ->  Bitmap Index Scan on idx_reviews_product_created_at  (cost=0.00..4.31 rows=5 width=0) (actual time=0.002..0.002 rows=5 loops=201)
+                                   Index Cond: (product_id = p.id)
+                                   Buffers: shared hit=402
+ Planning:
+   Buffers: shared hit=114
+ Planning Time: 4.045 ms
+ Execution Time: 3.396 ms
+(45 rows)
+
+=== 3. Discovery pg_trgm word_similarity ===
+                                                                                                                    QUERY PLAN                                                                                                                    
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=45.25..45.27 rows=8 width=12) (actual time=2.214..2.220 rows=2 loops=1)
+   Buffers: shared hit=30
+   ->  Sort  (cost=45.25..45.42 rows=67 width=12) (actual time=2.212..2.217 rows=2 loops=1)
+         Sort Key: (CASE WHEN (lower((p.name)::text) ~~ 'thinkpad%'::text) THEN 0 WHEN (lower((p.name)::text) ~~ '%thinkpad%'::text) THEN 1 ELSE 2 END), (word_similarity('thinkpad'::text, lower((p.name)::text))) DESC, p.id DESC
+         Sort Method: quicksort  Memory: 25kB
+         Buffers: shared hit=30
+         ->  Hash Join  (cost=39.18..43.91 rows=67 width=12) (actual time=2.113..2.170 rows=2 loops=1)
+               Hash Cond: (p.category_id = c.id)
+               Buffers: shared hit=27
+               ->  Hash Join  (cost=38.04..41.47 rows=67 width=38) (actual time=2.061..2.105 rows=2 loops=1)
+                     Hash Cond: (v.product_id = p.id)
+                     Buffers: shared hit=26
+                     ->  HashAggregate  (cost=18.16..20.17 rows=201 width=4) (actual time=0.225..0.259 rows=201 loops=1)
+                           Group Key: v.product_id
+                           Batches: 1  Memory Usage: 48kB
+                           Buffers: shared hit=13
+                           ->  Seq Scan on product_variants v  (cost=0.00..17.13 rows=413 width=4) (actual time=0.010..0.105 rows=413 loops=1)
+                                 Filter: is_active
+                                 Buffers: shared hit=13
+                     ->  Hash  (cost=19.04..19.04 rows=67 width=38) (actual time=1.805..1.807 rows=2 loops=1)
+                           Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                           Buffers: shared hit=13
+                           ->  Hash Join  (cost=1.27..19.04 rows=67 width=38) (actual time=0.375..1.795 rows=2 loops=1)
+                                 Hash Cond: (p.brand_id = b.id)
+                                 Buffers: shared hit=13
+                                 ->  Seq Scan on products p  (cost=0.00..17.53 rows=67 width=42) (actual time=0.345..1.762 rows=2 loops=1)
+                                       Filter: (is_active AND ((lower((name)::text) ~~ 'thinkpad%'::text) OR (lower((name)::text) ~~ '%thinkpad%'::text) OR (word_similarity('thinkpad'::text, lower((name)::text)) >= '0.4'::double precision)))
+                                       Rows Removed by Filter: 199
+                                       Buffers: shared hit=12
+                                 ->  Hash  (cost=1.12..1.12 rows=12 width=4) (actual time=0.014..0.014 rows=12 loops=1)
+                                       Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                       Buffers: shared hit=1
+                                       ->  Seq Scan on brands b  (cost=0.00..1.12 rows=12 width=4) (actual time=0.007..0.009 rows=12 loops=1)
+                                             Buffers: shared hit=1
+               ->  Hash  (cost=1.06..1.06 rows=6 width=4) (actual time=0.026..0.026 rows=6 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                     Buffers: shared hit=1
+                     ->  Seq Scan on categories c  (cost=0.00..1.06 rows=6 width=4) (actual time=0.015..0.016 rows=6 loops=1)
+                           Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=49
+ Planning Time: 16.398 ms
+ Execution Time: 2.367 ms
+(43 rows)
+
+=== 4. SmartFit 500-SKU Eligible Variant Scan ===
+                                                                   QUERY PLAN                                                                    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=44.45..44.80 rows=137 width=76) (actual time=0.669..0.704 rows=205 loops=1)
+   Buffers: shared hit=27
+   ->  Sort  (cost=44.45..44.80 rows=137 width=76) (actual time=0.668..0.683 rows=205 loops=1)
+         Sort Key: (COALESCE(pv.discount_price, pv.price)), pv.id
+         Sort Method: quicksort  Memory: 52kB
+         Buffers: shared hit=27
+         ->  Hash Join  (cost=18.93..39.59 rows=137 width=76) (actual time=0.167..0.469 rows=205 loops=1)
+               Hash Cond: (p.category_id = c.id)
+               Buffers: shared hit=27
+               ->  Hash Join  (cost=17.79..37.84 rows=137 width=44) (actual time=0.146..0.386 rows=205 loops=1)
+                     Hash Cond: (p.brand_id = b.id)
+                     Buffers: shared hit=26
+                     ->  Hash Join  (cost=16.52..36.09 rows=137 width=43) (actual time=0.131..0.313 rows=205 loops=1)
+                           Hash Cond: (pv.product_id = p.id)
+                           Buffers: shared hit=25
+                           ->  Seq Scan on product_variants pv  (cost=0.00..19.20 rows=137 width=35) (actual time=0.008..0.125 rows=205 loops=1)
+                                 Filter: (is_active AND (stock_quantity > 0) AND (COALESCE(discount_price, price) <= '35000000'::numeric))
+                                 Rows Removed by Filter: 208
+                                 Buffers: shared hit=13
+                           ->  Hash  (cost=14.01..14.01 rows=201 width=12) (actual time=0.118..0.119 rows=201 loops=1)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 17kB
+                                 Buffers: shared hit=12
+                                 ->  Seq Scan on products p  (cost=0.00..14.01 rows=201 width=12) (actual time=0.004..0.083 rows=201 loops=1)
+                                       Filter: is_active
+                                       Buffers: shared hit=12
+                     ->  Hash  (cost=1.12..1.12 rows=12 width=9) (actual time=0.012..0.012 rows=12 loops=1)
+                           Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                           Buffers: shared hit=1
+                           ->  Seq Scan on brands b  (cost=0.00..1.12 rows=12 width=9) (actual time=0.003..0.004 rows=12 loops=1)
+                                 Buffers: shared hit=1
+               ->  Hash  (cost=1.06..1.06 rows=6 width=22) (actual time=0.016..0.016 rows=6 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                     Buffers: shared hit=1
+                     ->  Seq Scan on categories c  (cost=0.00..1.06 rows=6 width=22) (actual time=0.009..0.011 rows=6 loops=1)
+                           Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=34 dirtied=1
+ Planning Time: 1.173 ms
+ Execution Time: 0.780 ms
+(39 rows)
+
+=== 5. Coupon perUserLimit Active Usage Count ===
+                                                                 QUERY PLAN                                                                 
+--------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=156.15..156.16 rows=1 width=8) (actual time=18.995..19.002 rows=1 loops=1)
+   Buffers: shared hit=126
+   InitPlan 1
+     ->  Limit  (cost=0.00..1.19 rows=1 width=4) (actual time=0.018..0.020 rows=1 loops=1)
+           Buffers: shared hit=1
+           ->  Seq Scan on coupons  (cost=0.00..1.19 rows=1 width=4) (actual time=0.018..0.019 rows=1 loops=1)
+                 Filter: ((code)::text = 'PERFPERUSER1'::text)
+                 Rows Removed by Filter: 14
+                 Buffers: shared hit=1
+   InitPlan 2
+     ->  Limit  (cost=0.00..6.65 rows=1 width=4) (actual time=0.040..0.042 rows=1 loops=1)
+           Buffers: shared hit=2
+           ->  Seq Scan on users  (cost=0.00..6.65 rows=1 width=4) (actual time=0.037..0.037 rows=1 loops=1)
+                 Filter: ((username)::text = 'perf_user_001'::text)
+                 Rows Removed by Filter: 14
+                 Buffers: shared hit=2
+   ->  Bitmap Heap Scan on orders o  (cost=4.72..148.31 rows=1 width=0) (actual time=18.987..18.988 rows=0 loops=1)
+         Recheck Cond: (user_id = (InitPlan 2).col1)
+         Filter: (((status)::text <> 'CANCELLED'::text) AND (coupon_id = (InitPlan 1).col1))
+         Rows Removed by Filter: 477
+         Heap Blocks: exact=119
+         Buffers: shared hit=126
+         ->  Bitmap Index Scan on idx_orders_user_created_at  (cost=0.00..4.72 rows=58 width=0) (actual time=0.160..0.161 rows=478 loops=1)
+               Index Cond: (user_id = (InitPlan 2).col1)
+               Buffers: shared hit=6
+ Planning:
+   Buffers: shared hit=174
+ Planning Time: 3.671 ms
+ Execution Time: 19.084 ms
+(29 rows)
+
+=== 6. Orders by User Paginated ===
+                                                                   QUERY PLAN                                                                   
+------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=6.94..44.13 rows=10 width=12) (actual time=0.028..0.035 rows=10 loops=1)
+   Buffers: shared hit=12
+   InitPlan 1
+     ->  Limit  (cost=0.00..6.65 rows=1 width=4) (actual time=0.010..0.010 rows=1 loops=1)
+           Buffers: shared hit=2
+           ->  Seq Scan on users  (cost=0.00..6.65 rows=1 width=4) (actual time=0.010..0.010 rows=1 loops=1)
+                 Filter: ((username)::text = 'perf_user_001'::text)
+                 Rows Removed by Filter: 14
+                 Buffers: shared hit=2
+   ->  Index Scan using idx_orders_user_created_at on orders o  (cost=0.29..216.01 rows=58 width=12) (actual time=0.027..0.033 rows=10 loops=1)
+         Index Cond: (user_id = (InitPlan 1).col1)
+         Buffers: shared hit=12
+ Planning:
+   Buffers: shared hit=7
+ Planning Time: 0.181 ms
+ Execution Time: 0.058 ms
+(16 rows)
+

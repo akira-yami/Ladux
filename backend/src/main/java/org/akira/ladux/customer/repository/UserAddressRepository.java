@@ -44,5 +44,9 @@ public interface UserAddressRepository extends JpaRepository<UserAddress, Intege
     @Modifying(flushAutomatically = true)
     @Query("update UserAddress a set a.isDefault = false where a.user.id = :userId and a.isDefault = true")
     int clearDefaultByUserId(@Param("userId") Integer userId);
+
+    @Modifying(flushAutomatically = true)
+    @Query("update UserAddress a set a.isDefault = false where a.user.id = :userId and a.isDefault = true and (:excludeId is null or a.id <> :excludeId)")
+    int clearDefaultByUserIdExcluding(@Param("userId") Integer userId, @Param("excludeId") Integer excludeId);
 }
 

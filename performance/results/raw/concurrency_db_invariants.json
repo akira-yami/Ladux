@@ -1,0 +1,13 @@
+{
+  "contention_sku_stock": 0,
+  "contention_active_orders": 10,
+  "contention_sale_out_rows": 10,
+  "coupon10_used_count": 10,
+  "coupon10_active_orders": 10,
+  "peruser1_used_count": 1,
+  "peruser1_active_orders": 1,
+  "cancel_sku_stock": 50,
+  "cancel_sku_movements": 2,
+  "pg_deadlocks_total": 0,
+  "negative_stock_rows": 0
+}

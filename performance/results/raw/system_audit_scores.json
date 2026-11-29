@@ -1,0 +1,114 @@
+{
+  "generated_at": "2026-11-30T01:08:00+07:00",
+  "scale": "0-10 per dimension, weighted to 100",
+  "total_weight_pct": 100,
+  "total_score_100": 61.33,
+  "production_verdict": "NO-GO until P0 blockers are resolved",
+  "dimensions": [
+    {
+      "name": "Software Architecture",
+      "weight_pct": 8,
+      "score": 6.5,
+      "weighted_points": 5.2,
+      "summary": "Modular domain packages + Flyway + Redis + ShedLock + outbox exist, but monolithic DB-per-request JWT filter, N+1 review mapping, synchronous login SMTP, and uncached catalog endpoints limit isolation."
+    },
+    {
+      "name": "Code Quality",
+      "weight_pct": 6,
+      "score": 6.0,
+      "weighted_points": 3.6,
+      "summary": "Consistent DTO validation & clean domain separation, weighed down by unhandled RefreshTokenReuseException HTTP 500, EntityGraph pagination crash on admin/users, missing clearAutomatically on bulk JPQL update, unused Kotlin plugin, and 48 unused frontend deps/UI shims."
+    },
+    {
+      "name": "Maintainability",
+      "weight_pct": 6,
+      "score": 6.2,
+      "weighted_points": 3.72,
+      "summary": "62 structured Flyway migrations and clear TypeScript frontend checks, offset by dev/prod config drift, V55 ordering no-op, missing ProductSupplier ID type parity, and large eager components."
+    },
+    {
+      "name": "Scalability",
+      "weight_pct": 8,
+      "score": 5.5,
+      "weighted_points": 4.4,
+      "summary": "Stateless JWT + Redis cache/Bucket4j + ShedLock support horizontal scale-out, but HikariCP(15) + uncached catalog/orders + JwtFilter per-request DB lookup plateau throughput around ~570-615 RPS with p95 regression at 200 VUs."
+    },
+    {
+      "name": "Performance",
+      "weight_pct": 10,
+      "score": 5.6,
+      "weighted_points": 5.6,
+      "summary": "Sub-75ms p95 at <=50 VUs and stable 10m soak (381.8 RPS, p95 50.6ms, 99.01% Redis hit), but 200 VUs hits p95=746.5ms, stress p99=5.87s, Nginx lacks gzip, dist=14.09MB, Mobile Home Lighthouse=50 (LCP 7.42s, CLS 0.296)."
+    },
+    {
+      "name": "Reliability",
+      "weight_pct": 8,
+      "score": 6.2,
+      "weighted_points": 4.96,
+      "summary": "Zero OOMs, 0% HTTP 5xx under normal/load/stress/spike/soak and fast recovery (p95=20.6ms); weakened by HTTP 500 on admin/users, HTTP 500 on refresh token reuse, HTTP 401 on anonymous /contact, and no Redis Lettuce command timeout."
+    },
+    {
+      "name": "Availability",
+      "weight_pct": 6,
+      "score": 5.5,
+      "weighted_points": 3.3,
+      "summary": "Actuator liveness/readiness probes and graceful shutdown configured, but single-instance compose deployment, /actuator/health returning 503 when SMTP offline (while readiness is UP), and 60s allEntries cache wipes hurt effective resilience."
+    },
+    {
+      "name": "Security",
+      "weight_pct": 10,
+      "score": 6.4,
+      "weighted_points": 6.4,
+      "summary": "Strong Bucket4j rate limiting, HMAC SHA-512 VNPay verification, actuator auth separation, and cookie/JWT design; impacted by hardcoded 'admin' username check, missing Caddy API security headers/CSP, unthrottled pagination size=5000, and unvalidated refresh reuse 500."
+    },
+    {
+      "name": "Database Design",
+      "weight_pct": 8,
+      "score": 6.2,
+      "weighted_points": 4.96,
+      "summary": "Normalized schema with Flyway V1-V62 and pg_trgm, but missing composite index on orders(user_id, id DESC) caused 83.7M index tuple reads, STRPOS/word_similarity trigger Seq Scans, missing index on orders(user_id, coupon_id), and duplicate/unused indexes."
+    },
+    {
+      "name": "Data Consistency",
+      "weight_pct": 7,
+      "score": 7.4,
+      "weighted_points": 5.18,
+      "summary": "Zero negative stock, exact stock/coupon/VNPay IPN/cancel invariants verified under concurrent races; marred by PUT user-addresses/{id} wiping default flag in DB, CouponServiceImpl.updateCoupon lost-update risk, and LoyaltyEventListener never updating Customer.level."
+    },
+    {
+      "name": "Concurrency Handling",
+      "weight_pct": 7,
+      "score": 7.6,
+      "weighted_points": 5.32,
+      "summary": "PESSIMISTIC_WRITE + PostgreSQL FOR NO KEY UPDATE delivered 0 deadlocks in 30-VU AB-BA cart-vs-order stress and exact 10/50 & 1/10 race winners; refresh-token concurrent reuse threw unhandled 500 on 9/10 threads."
+    },
+    {
+      "name": "Testing Coverage",
+      "weight_pct": 5,
+      "score": 5.8,
+      "weighted_points": 2.9,
+      "summary": "227 backend unit/integration tests, 57 frontend Vitest checks (14 files), 13 ops script tests pass, yet 0 @WebMvcTest slices, 0 tests in procurement/notification modules, and E2E concurrency/rate-limit probes weren't previously covered."
+    },
+    {
+      "name": "Observability",
+      "weight_pct": 4,
+      "score": 5.5,
+      "weighted_points": 2.2,
+      "summary": "Prometheus/Actuator + Micrometer metrics are exposed cleanly once secured, but production compose ships zero Prometheus/Grafana/alerting/OTel tracing/pg_stat_statements collector by default."
+    },
+    {
+      "name": "Deployment & DevOps",
+      "weight_pct": 4,
+      "score": 5.6,
+      "weighted_points": 2.24,
+      "summary": "Good non-root Alpine multi-stage Dockerfile, ExitOnOutOfMemoryError, and strict preflight.mjs guardrails, but nginx.conf lacks gzip, Caddy API lacks body/header limits, and current .env.production fails preflight with 18 errors."
+    },
+    {
+      "name": "Production Readiness",
+      "weight_pct": 3,
+      "score": 4.5,
+      "weighted_points": 1.35,
+      "summary": "NO-GO right now due to preflight 18 failures, HTTP 500 on admin/users & refresh reuse, size=5000 DoS vector, PUT address default wipe, missing orders/search indexes, and uncompressed frontend assets."
+    }
+  ]
+}

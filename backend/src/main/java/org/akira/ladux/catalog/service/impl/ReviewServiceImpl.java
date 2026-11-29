@@ -94,7 +94,9 @@ public class ReviewServiceImpl implements ReviewService {
                 .comment(request.comment())
                 .createdAt(Instant.now())
                 .build();
-        return ReviewMapper.fromEntity(repo.save(review));
+        Review saved = repo.saveAndFlush(review);
+        refreshProductRatingStats(product);
+        return ReviewMapper.fromEntity(saved);
     }
 
     @Override
@@ -115,6 +117,8 @@ public class ReviewServiceImpl implements ReviewService {
         if (request.comment() != null) {
             review.setComment(request.comment());
         }
+        repo.flush();
+        refreshProductRatingStats(review.getProduct());
         return ReviewMapper.fromEntity(review);
     }
 
@@ -127,7 +131,23 @@ public class ReviewServiceImpl implements ReviewService {
     public void deleteReviewById(int userId, int reviewId) {
         Review review = repo.findByUserIdAndId(userId, reviewId)
                 .orElseThrow(() -> new ResourceNotFoundException("Khong tim thay review voi id = " + reviewId + " va userId = " + userId));
+        Product product = review.getProduct();
         repo.delete(review);
+        repo.flush();
+        refreshProductRatingStats(product);
+    }
+
+    private void refreshProductRatingStats(Product product) {
+        if (product == null || product.getId() == null) {
+            return;
+        }
+        Object[] row = repo.findRatingStatsByProductId(product.getId());
+        if (row != null && row.length >= 2) {
+            double avg = row[0] instanceof Number n ? n.doubleValue() : 0.0;
+            long cnt = row[1] instanceof Number n ? n.longValue() : 0L;
+            product.setAvgRating(avg);
+            product.setReviewCount(cnt);
+        }
     }
 
     private boolean validateReviewRating(int rating) {

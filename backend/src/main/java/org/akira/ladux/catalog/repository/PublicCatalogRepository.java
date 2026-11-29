@@ -37,7 +37,7 @@ public class PublicCatalogRepository {
         String sort = switch (filter.order() == null ? "newest" : filter.order()) {
             case "price-asc" -> "MIN(" + PRICE + ") ASC, p.id DESC";
             case "price-desc" -> "MIN(" + PRICE + ") DESC, p.id DESC";
-            case "rating" -> "COALESCE((SELECT AVG(r.rating) FROM reviews r WHERE r.product_id = p.id), 0) DESC, p.id DESC";
+            case "rating" -> "p.avg_rating DESC, p.id DESC";
             default -> "p.id DESC";
         };
         Long total = jdbc.queryForObject("SELECT COUNT(DISTINCT p.id) " + where, params, Long.class);
@@ -49,9 +49,18 @@ public class PublicCatalogRepository {
 
     private void addSearch(StringBuilder where, MapSqlParameterSource params, String name, String value) {
         if (value == null || value.isBlank()) return;
-        where.append(" AND STRPOS(LOWER(CONCAT_WS(' ', p.name, p.cpu, p.gpu, b.name, c.name, v.ram, v.rom)), LOWER(:")
-                .append(name).append(")) > 0");
-        params.addValue(name, value.trim());
+        String escaped = value.trim().toLowerCase()
+                .replace("\\", "\\\\")
+                .replace("%", "\\%")
+                .replace("_", "\\_");
+        String pattern = "%" + escaped + "%";
+        where.append(" AND (lower(COALESCE(p.name, '') || ' ' || COALESCE(p.cpu, '') || ' ' || COALESCE(p.gpu, '')) LIKE :")
+                .append(name).append(" ESCAPE '\\'")
+                .append(" OR lower(b.name) LIKE :").append(name).append(" ESCAPE '\\'")
+                .append(" OR lower(c.name) LIKE :").append(name).append(" ESCAPE '\\'")
+                .append(" OR lower(COALESCE(v.ram, '')) LIKE :").append(name).append(" ESCAPE '\\'")
+                .append(" OR lower(COALESCE(v.rom, '')) LIKE :").append(name).append(" ESCAPE '\\')");
+        params.addValue(name, pattern);
     }
 
     public CatalogFacetsResponse facets() {

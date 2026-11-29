@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 public interface ReviewRepository extends JpaRepository<Review, Integer> {
     @EntityGraph(attributePaths = {"user"})
@@ -36,5 +37,7 @@ public interface ReviewRepository extends JpaRepository<Review, Integer> {
             "LOWER(COALESCE(c.fullName, '')) LIKE LOWER(CONCAT('%', :name, '%')) " +
             "OR LOWER(u.username) LIKE LOWER(CONCAT('%', :name, '%'))")
     Page<Review> findByReviewerNameContainingIgnoreCase(String name, Pageable pageable);
-}
 
+    @Query("SELECT COALESCE(AVG(r.rating), 0), COUNT(r) FROM Review r WHERE r.product.id = :productId")
+    Object[] findRatingStatsByProductId(@Param("productId") Integer productId);
+}

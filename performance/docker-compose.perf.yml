@@ -1,0 +1,232 @@
+# Isolated Performance & Observability Stack for Ladux
+# Project name: ladux-perf (completely isolated from dev/prod volumes and networks)
+# Host ports remapped (18080, 25432, 16379, 5173, 19090, 13000) to avoid host port conflicts.
+# Container memory limits total 1504 MB to coexist cleanly within a 2 GB WSL2 Docker VM.
+name: ladux-perf
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    ports:
+      - "25432:5432"
+    environment:
+      POSTGRES_USER: ${PERF_DB_USER:-ladux_perf}
+      POSTGRES_PASSWORD: ${PERF_DB_PASSWORD:-LaduxPerfLocalOnly2026!}
+      POSTGRES_DB: ladux
+    command:
+      - postgres
+      - -c
+      - shared_preload_libraries=pg_stat_statements
+      - -c
+      - pg_stat_statements.max=3000
+      - -c
+      - pg_stat_statements.track=all
+      - -c
+      - log_min_duration_statement=100
+      - -c
+      - log_lock_waits=on
+      - -c
+      - deadlock_timeout=1s
+      - -c
+      - shared_buffers=48MB
+      - -c
+      - work_mem=4MB
+      - -c
+      - max_connections=80
+    volumes:
+      - perf-postgres-data:/var/lib/postgresql/data
+      - ./scripts/init-pg-monitoring.sql:/docker-entrypoint-initdb.d/01-monitoring.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+    networks:
+      - perf-network
+    mem_limit: 224m
+
+  redis:
+    image: redis:alpine
+    restart: unless-stopped
+    ports:
+      - "16379:6379"
+    command: redis-server --appendonly yes --maxmemory 48mb --maxmemory-policy allkeys-lru
+    volumes:
+      - perf-redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - perf-network
+    mem_limit: 64m
+
+  app:
+    build: ../backend
+    restart: unless-stopped
+    ports:
+      - "18080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      SPRING_JPA_SHOW_SQL: "false"
+      SPRING_JPA_PROPERTIES_HIBERNATE_FORMAT_SQL: "false"
+      SPRING_CACHE_REDIS_TIME_TO_LIVE: "300000"
+      MANAGEMENT_METRICS_DISTRIBUTION_PERCENTILESHISTOGRAM_HTTP_SERVER_REQUESTS: "true"
+      DB_HOST: postgres
+      DB_USERNAME: ${PERF_DB_USER:-ladux_perf}
+      DB_PASSWORD: ${PERF_DB_PASSWORD:-LaduxPerfLocalOnly2026!}
+      DB_POOL_SIZE: ${PERF_DB_POOL_SIZE:-15}
+      DB_POOL_MIN_IDLE: ${PERF_DB_MIN_IDLE:-5}
+      JWT_SECRET: TGFkdXhQZXJmVGVzdE9ubHlTZWNyZXRLZXlNdXN0QmVBdExlYXN0MzJCeXRlcw==
+      JWT_ACCESS_EXPIRATION_MS: ${PERF_JWT_ACCESS_MS:-900000}
+      AUTH_COOKIE_SECURE: "false"
+      AUTH_DEVICE_COOKIE_SECURE: "false"
+      CAPTCHA_ENABLED: "false"
+      PAYMENT_VNPAY_RECONCILIATION_ENABLED: "false"
+      VNPAY_TMN_CODE: PERF_TMN
+      VNPAY_HASH_SECRET: PERF_VNPAY_SECRET_KEY_LOCAL_TEST_32B
+      VNPAY_PAY_URL: https://sandbox.vnpayment.vn/paymentv2/vpcpay.html
+      VNPAY_RETURN_URL: http://localhost:5173/payment/vnpay/return
+      VNPAY_IPN_URL: http://localhost:18080/api/v1/payments/vnpay-webhook
+      VNPAY_QUERY_URL: https://sandbox.vnpayment.vn/merchant_webapi/api/transaction
+      VNPAY_REFUND_URL: https://sandbox.vnpayment.vn/merchant_webapi/api/transaction
+      GOOGLE_CLIENT_ID: perf-dummy
+      GOOGLE_CLIENT_SECRET: perf-dummy
+      SPRING_MAIL_HOST: 127.0.0.1
+      SPRING_MAIL_PORT: "1025"
+      MAIL_USERNAME: perf@localhost
+      MAIL_PASSWORD: perf-dummy
+      DEEPSEEK_API_KEY: perf-dummy-deepseek-key
+      GOOGLE_GENAI_API_KEY: perf-dummy-genai-key
+      UPLOAD_ROOT: /app/uploads
+      APP_CORS_ALLOWED_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      OAUTH2_SUCCESS_REDIRECT: http://localhost:5173/auth/oauth2/success
+      OAUTH2_FAILURE_REDIRECT: http://localhost:5173/login?oauth2Error=true
+      APP_RATE_LIMIT_LOGIN_CAPACITY: ${PERF_RL_LOGIN:-5}
+      LOGIN_ACCOUNT_RATE_LIMIT_CAPACITY: ${PERF_RL_LOGIN_ACCT:-5}
+      LOGIN_IP_ACCOUNT_RATE_LIMIT_CAPACITY: ${PERF_RL_LOGIN_IP_ACCT:-3}
+      ADMIN_LOGIN_RATE_LIMIT_CAPACITY: ${PERF_RL_ADMIN_LOGIN:-5}
+      APP_RATE_LIMIT_REGISTER_CAPACITY: ${PERF_RL_REGISTER:-5}
+      APP_RATE_LIMIT_SEARCH_CAPACITY: ${PERF_RL_SEARCH:-60}
+      APP_RATE_LIMIT_CHATBOT_CAPACITY: ${PERF_RL_CHATBOT:-15}
+      APP_RATE_LIMIT_ORDER_CREATE_CAPACITY: ${PERF_RL_ORDER:-5}
+      APP_RATE_LIMIT_PAYMENT_RETRY_CAPACITY: ${PERF_RL_PAYMENT:-3}
+      TOKEN_REFRESH_RATE_LIMIT_CAPACITY: ${PERF_RL_REFRESH:-20}
+      APP_ORDER_MAX_PENDING_PER_USER: ${PERF_MAX_PENDING_ORDERS:-5}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - perf-uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/actuator/health/readiness"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 45s
+    networks:
+      - perf-network
+    mem_limit: 768m
+
+  frontend:
+    build:
+      context: ../frontend
+      args:
+        VITE_API_BASE_URL: http://localhost:18080
+        VITE_RECAPTCHA_SITE_KEY: ""
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - perf-network
+    mem_limit: 48m
+
+  postgres-exporter:
+    image: prometheuscommunity/postgres-exporter:v0.16.0
+    restart: unless-stopped
+    environment:
+      DATA_SOURCE_NAME: postgresql://${PERF_DB_USER:-ladux_perf}:${PERF_DB_PASSWORD:-LaduxPerfLocalOnly2026!}@postgres:5432/ladux?sslmode=disable
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - perf-network
+    mem_limit: 48m
+
+  redis-exporter:
+    image: oliver006/redis_exporter:v1.67.0
+    restart: unless-stopped
+    environment:
+      REDIS_ADDR: redis://redis:6379
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - perf-network
+    mem_limit: 48m
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    restart: unless-stopped
+    ports:
+      - "19090:9090"
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=6h
+      - --web.enable-remote-write-receiver
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/.secrets/actuator_jwt:/etc/prometheus/secrets/actuator_jwt:ro
+      - perf-prometheus-data:/prometheus
+    depends_on:
+      app:
+        condition: service_healthy
+    networks:
+      - perf-network
+    mem_limit: 160m
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    restart: unless-stopped
+    ports:
+      - "13000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ladux_perf_grafana
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - perf-grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    networks:
+      - perf-network
+    mem_limit: 144m
+
+volumes:
+  perf-postgres-data:
+  perf-redis-data:
+  perf-uploads:
+  perf-prometheus-data:
+  perf-grafana-data:
+
+networks:
+  perf-network:
+    driver: bridge

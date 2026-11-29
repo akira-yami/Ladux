@@ -41,6 +41,18 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
     @Value("${app.jwt.refresh-expiration:604800000}") // mac dinh 7 ngay
     private long refreshExpirationMs;
 
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private org.springframework.cache.CacheManager cacheManager;
+
+    private void evictAuthUser(String username) {
+        if (cacheManager != null && username != null) {
+            org.springframework.cache.Cache cache = cacheManager.getCache("authUsers");
+            if (cache != null) {
+                cache.evict(username);
+            }
+        }
+    }
+
     @Override
     @Transactional
     public RefreshToken create(User user) {
@@ -129,6 +141,7 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
         findStoredToken(rawToken).ifPresent(token -> {
             token.setRevoked(true);
             userRepository.incrementTokenVersion(token.getUser().getId());
+            evictAuthUser(token.getUser().getUsername());
         });
     }
 

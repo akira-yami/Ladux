@@ -118,7 +118,7 @@ public class UserAddressServiceImpl implements UserAddressService {
         if (request.isDefault() != null) {
             if (Boolean.TRUE.equals(request.isDefault())) {
                 repo.findByUserIdForUpdate(userId);
-                clearDefaultAddresses(userId);
+                repo.clearDefaultByUserIdExcluding(userId, addressId);
             }
             address.setDefault(request.isDefault());
         }

@@ -5,12 +5,13 @@ import org.akira.ladux.identity.entity.User;
 import org.akira.ladux.identity.repository.UserRepository;
 import org.akira.ladux.identity.security.UserPrincipal;
 import org.akira.ladux.identity.service.MyUserDetailsService;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-// Load user tu DB cho Spring Security — goi boi JwtFilter va AuthenticationManager khi login.
+// Load user cho Spring Security — cache ngan tren Redis ("authUsers") de giam tai query lap lai tu JwtFilter.
 @RequiredArgsConstructor
 @Service
 public class MyUserDetailsServiceImpl implements MyUserDetailsService {
@@ -18,8 +19,9 @@ public class MyUserDetailsServiceImpl implements MyUserDetailsService {
 
     @Override
     @Transactional(readOnly = true)
+    @Cacheable(value = "authUsers", key = "#username")
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        User user = repo.findByUsername(username)
+        User user = repo.findAuthStateByUsername(username)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found"));
         return new UserPrincipal(user);
     }

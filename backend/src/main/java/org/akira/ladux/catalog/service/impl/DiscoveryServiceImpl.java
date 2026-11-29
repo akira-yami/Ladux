@@ -19,6 +19,7 @@ import org.akira.ladux.catalog.repository.ProductDiscoveryRepository;
 import org.akira.ladux.catalog.repository.ProductRepository;
 import org.akira.ladux.catalog.service.DiscoveryService;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -54,6 +55,7 @@ public class DiscoveryServiceImpl implements DiscoveryService {
     private String baseUrl;
 
     @Override
+    @Cacheable(value = "discovery", key = "#q == null ? '' : #q.trim().toLowerCase()")
     public DiscoverySuggestionResponse suggest(String q) {
         String clean = q == null ? "" : q.trim();
         if (clean.isEmpty()) {

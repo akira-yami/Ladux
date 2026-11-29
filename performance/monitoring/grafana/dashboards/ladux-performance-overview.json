@@ -1,0 +1,224 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": { "type": "grafana", "uid": "-- Grafana --" },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    { "collapsed": false, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 }, "id": 100, "title": "1. API & k6 Load Overview", "type": "row" },
+    {
+      "datasource": { "type": "prometheus", "uid": "ladux-prometheus" },
+      "fieldConfig": { "defaults": { "unit": "reqps" } },
+      "gridPos": { "h": 7, "w": 8, "x": 0, "y": 1 },
+      "id": 1,
+      "targets": [
+        { "expr": "sum(rate(http_server_requests_seconds_count{uri!~\"/actuator.*\"}[30s]))", "legendFormat": "Backend Total RPS", "refId": "A" },
+        { "expr": "sum(rate(http_server_requests_seconds_count{uri!~\"/actuator.*\",status=~\"5..\"}[30s]))", "legendFormat": "5xx RPS", "refId": "B" },
+        { "expr": "sum(rate(http_server_requests_seconds_count{uri!~\"/actuator.*\",status=\"429\"}[30s]))", "legendFormat": "429 Rate-Limited RPS", "refId": "C" }
+      ],
+      "title": "HTTP Throughput & Errors (RPS)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "ladux-prometheus" },
+      "fieldConfig": { "defaults": { "unit": "s" } },
+      "gridPos": { "h": 7, "w": 8, "x": 8, "y": 1 },
+      "id": 2,
+      "targets": [
+        { "expr": "histogram_quantile(0.50, sum(rate(http_server_requests_seconds_bucket{uri!~\"/actuator.*\"}[30s])) by (le))", "legendFormat": "p50", "refId": "A" },
+        { "expr": "histogram_quantile(0.90, sum(rate(http_server_requests_seconds_bucket{uri!~\"/actuator.*\"}[30s])) by (le))", "legendFormat": "p90", "refId": "B" },
+        { "expr": "histogram_quantile(0.95, sum(rate(http_server_requests_seconds_bucket{uri!~\"/actuator.*\"}[30s])) by (le))", "legendFormat": "p95", "refId": "C" },
+        { "expr": "histogram_quantile(0.99, sum(rate(http_server_requests_seconds_bucket{uri!~\"/actuator.*\"}[30s])) by (le))", "legendFormat": "p99", "refId": "D" }
+      ],
+      "title": "API Latency Percentiles (p50 / p90 / p95 / p99)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "ladux-prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" } },
+      "gridPos": { "h": 7, "w": 8, "x": 16, "y": 1 },
+      "id": 3,
+      "targets": [
+        { "expr": "k6_vus", "legendFormat": "k6 Active VUs", "refId": "A" },
+        { "expr": "sum(http_server_requests_active_seconds_active_count)", "legendFormat": "In-Flight Requests", "refId": "B" },
+        { "expr": "sum by (status) (rate(http_server_requests_seconds_count{uri!~\"/actuator.*\"}[30s]))", "legendFormat": "Status {{status}}", "refId": "C" }
+      ],
+      "title": "Active VUs, In-Flight Requests & Status Codes",
+      "type": "timeseries"
+    },
+
+    { "collapsed": false, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 8 }, "id": 101, "title": "2. JVM, GC & Tomcat Thread Pool", "type": "row" },
+    {
+      "datasource": { "type": "prometheus", "uid": "ladux-prometheus" },
+      "fieldConfig": { "defaults": { "unit": "bytes" } },
+      "gridPos": { "h": 7, "w": 8, "x": 0, "y": 9 },
+      "id": 4,
+      "targets": [
+        { "expr": "sum(jvm_memory_used_bytes{area=\"heap\"})", "legendFormat": "Heap Used", "refId": "A" },
+        { "expr": "sum(jvm_memory_max_bytes{area=\"heap\"})", "legendFormat": "Heap Max", "refId": "B" },
+        { "expr": "sum(jvm_memory_used_bytes{area=\"nonheap\"})", "legendFormat": "Non-Heap Used", "refId": "C" }
+      ],
+      "title": "JVM Heap & Non-Heap Memory",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "ladux-prometheus" },
+      "fieldConfig": { "defaults": { "unit": "percentunit", "min": 0, "max": 1 } },
+      "gridPos": { "h": 7, "w": 8, "x": 8, "y": 9 },
+      "id": 5,
+      "targets": [
+        { "expr": "process_cpu_usage", "legendFormat": "JVM Process CPU", "refId": "A" },
+        { "expr": "system_cpu_usage", "legendFormat": "Container/System CPU", "refId": "B" },
+        { "expr": "rate(jvm_gc_pause_seconds_sum[1m])", "legendFormat": "GC Pause s/s", "refId": "C" }
+      ],
+      "title": "CPU Utilization & GC Pause Rate",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "ladux-prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" } },
+      "gridPos": { "h": 7, "w": 8, "x": 16, "y": 9 },
+      "id": 6,
+      "targets": [
+        { "expr": "tomcat_threads_busy_threads", "legendFormat": "Tomcat Busy", "refId": "A" },
+        { "expr": "tomcat_threads_current_threads", "legendFormat": "Tomcat Current", "refId": "B" },
+        { "expr": "tomcat_threads_config_max_threads", "legendFormat": "Tomcat Max", "refId": "C" },
+        { "expr": "jvm_threads_live_threads", "legendFormat": "JVM Live Threads", "refId": "D" }
+      ],
+      "title": "Tomcat & JVM Threads",
+      "type": "timeseries"
+    },
+
+    { "collapsed": false, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 16 }, "id": 102, "title": "3. HikariCP & PostgreSQL", "type": "row" },
+    {
+      "datasource": { "type": "prometheus", "uid": "ladux-prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" } },
+      "gridPos": { "h": 7, "w": 8, "x": 0, "y": 17 },
+      "id": 7,
+      "targets": [
+        { "expr": "hikaricp_connections_active", "legendFormat": "Hikari Active", "refId": "A" },
+        { "expr": "hikaricp_connections_idle", "legendFormat": "Hikari Idle", "refId": "B" },
+        { "expr": "hikaricp_connections_pending", "legendFormat": "Hikari Pending", "refId": "C" },
+        { "expr": "hikaricp_connections_max", "legendFormat": "Hikari Max", "refId": "D" }
+      ],
+      "title": "HikariCP Connection Pool (max=15)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "ladux-prometheus" },
+      "fieldConfig": { "defaults": { "unit": "s" } },
+      "gridPos": { "h": 7, "w": 8, "x": 8, "y": 17 },
+      "id": 8,
+      "targets": [
+        { "expr": "hikaricp_connections_acquire_seconds_max", "legendFormat": "Acquire Max (s)", "refId": "A" },
+        { "expr": "rate(hikaricp_connections_usage_seconds_sum[30s]) / clamp_min(rate(hikaricp_connections_usage_seconds_count[30s]), 0.001)", "legendFormat": "Avg Borrow Usage (s)", "refId": "B" }
+      ],
+      "title": "HikariCP Acquire & Usage Latency",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "ladux-prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" } },
+      "gridPos": { "h": 7, "w": 8, "x": 16, "y": 17 },
+      "id": 9,
+      "targets": [
+        { "expr": "sum(rate(pg_stat_database_xact_commit{datname=\"ladux\"}[30s]))", "legendFormat": "Commits/s", "refId": "A" },
+        { "expr": "sum(rate(pg_stat_database_xact_rollback{datname=\"ladux\"}[30s]))", "legendFormat": "Rollbacks/s", "refId": "B" },
+        { "expr": "sum(pg_stat_database_deadlocks{datname=\"ladux\"})", "legendFormat": "Deadlocks Total", "refId": "C" },
+        { "expr": "sum(pg_stat_activity_count{datname=\"ladux\"})", "legendFormat": "PG Sessions", "refId": "D" }
+      ],
+      "title": "PostgreSQL Transactions, Sessions & Deadlocks",
+      "type": "timeseries"
+    },
+
+    { "collapsed": false, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 24 }, "id": 103, "title": "4. Redis Cache & Rate Limiter", "type": "row" },
+    {
+      "datasource": { "type": "prometheus", "uid": "ladux-prometheus" },
+      "fieldConfig": { "defaults": { "unit": "bytes" } },
+      "gridPos": { "h": 7, "w": 8, "x": 0, "y": 25 },
+      "id": 10,
+      "targets": [
+        { "expr": "redis_memory_used_bytes", "legendFormat": "Redis Memory Used", "refId": "A" },
+        { "expr": "redis_memory_max_bytes", "legendFormat": "Redis MaxMemory (128MB)", "refId": "B" }
+      ],
+      "title": "Redis Memory Utilization",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "ladux-prometheus" },
+      "fieldConfig": { "defaults": { "unit": "ops" } },
+      "gridPos": { "h": 7, "w": 8, "x": 8, "y": 25 },
+      "id": 11,
+      "targets": [
+        { "expr": "rate(redis_commands_processed_total[30s])", "legendFormat": "Commands/s", "refId": "A" },
+        { "expr": "rate(redis_keyspace_hits_total[30s])", "legendFormat": "Keyspace Hits/s", "refId": "B" },
+        { "expr": "rate(redis_keyspace_misses_total[30s])", "legendFormat": "Keyspace Misses/s", "refId": "C" },
+        { "expr": "rate(redis_evicted_keys_total[30s])", "legendFormat": "Evictions/s", "refId": "D" }
+      ],
+      "title": "Redis Operations, Hits, Misses & Evictions",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "ladux-prometheus" },
+      "fieldConfig": { "defaults": { "unit": "percentunit", "min": 0, "max": 1 } },
+      "gridPos": { "h": 7, "w": 8, "x": 16, "y": 25 },
+      "id": 12,
+      "targets": [
+        { "expr": "rate(redis_keyspace_hits_total[1m]) / clamp_min(rate(redis_keyspace_hits_total[1m]) + rate(redis_keyspace_misses_total[1m]), 0.001)", "legendFormat": "Redis Cache Hit Ratio", "refId": "A" },
+        { "expr": "sum(pg_stat_database_blks_hit{datname=\"ladux\"}) / clamp_min(sum(pg_stat_database_blks_hit{datname=\"ladux\"}) + sum(pg_stat_database_blks_read{datname=\"ladux\"}), 1)", "legendFormat": "PG Buffer Cache Hit Ratio", "refId": "B" }
+      ],
+      "title": "Cache Hit Ratios (Redis & PostgreSQL)",
+      "type": "timeseries"
+    },
+
+    { "collapsed": false, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 32 }, "id": 104, "title": "5. Resource Saturation Summary", "type": "row" },
+    {
+      "datasource": { "type": "prometheus", "uid": "ladux-prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "max": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "yellow", "value": 0.7 },
+              { "color": "red", "value": 0.85 }
+            ]
+          }
+        }
+      },
+      "gridPos": { "h": 6, "w": 24, "x": 0, "y": 33 },
+      "id": 13,
+      "targets": [
+        { "expr": "hikaricp_connections_active / clamp_min(hikaricp_connections_max, 1)", "legendFormat": "HikariCP Saturation", "refId": "A" },
+        { "expr": "tomcat_threads_busy_threads / clamp_min(tomcat_threads_config_max_threads, 1)", "legendFormat": "Tomcat Thread Saturation", "refId": "B" },
+        { "expr": "sum(jvm_memory_used_bytes{area=\"heap\"}) / clamp_min(sum(jvm_memory_max_bytes{area=\"heap\"}), 1)", "legendFormat": "JVM Heap Saturation", "refId": "C" },
+        { "expr": "redis_memory_used_bytes / clamp_min(redis_memory_max_bytes, 1)", "legendFormat": "Redis Memory Saturation", "refId": "D" }
+      ],
+      "title": "Pool & Memory Saturation (0-100%)",
+      "type": "stat"
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "tags": ["ladux", "performance", "k6", "sre"],
+  "templating": { "list": [] },
+  "time": { "from": "now-15m", "to": "now" },
+  "title": "Ladux Performance & Observability Overview",
+  "uid": "ladux-perf-overview"
+}

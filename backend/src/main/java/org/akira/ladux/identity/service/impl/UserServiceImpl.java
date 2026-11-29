@@ -27,7 +27,10 @@ import org.akira.ladux.shared.dto.PageResponse;
 import org.akira.ladux.shared.exception.BusinessRuleException;
 import org.akira.ladux.shared.exception.ResourceNotFoundException;
 import org.akira.ladux.shared.service.FileStorageService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cache.Cache;
+import org.springframework.cache.CacheManager;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Pageable;
@@ -50,6 +53,18 @@ public class UserServiceImpl implements UserService {
 
     @Value("${app.upload.avatar-dir:avatar}")
     private String avatarUploadDir;
+
+    @Autowired(required = false)
+    private CacheManager cacheManager;
+
+    private void evictAuthUser(String username) {
+        if (cacheManager != null && username != null) {
+            Cache cache = cacheManager.getCache("authUsers");
+            if (cache != null) {
+                cache.evict(username);
+            }
+        }
+    }
 
     @Override
     @Transactional
@@ -90,8 +105,7 @@ public class UserServiceImpl implements UserService {
     @Transactional(readOnly = true)
     @Cacheable(value = "users", key = "'all:' + #pageable.pageNumber + ':' + #pageable.pageSize + ':' + #pageable.sort")
     public PageResponse<UserResponse> getAllUsers(Pageable pageable) {
-        return PageResponse.from(repo.findAll(pageable)
-                .map(UserMapper::fromEntity));
+        return toUserPageResponse(repo.findAllIds(pageable), pageable);
     }
 
     @Override
@@ -118,8 +132,7 @@ public class UserServiceImpl implements UserService {
     @Transactional(readOnly = true)
     @Cacheable(value = "users", key = "'active:' + #pageable.pageNumber + ':' + #pageable.pageSize + ':' + #pageable.sort")
     public PageResponse<UserResponse> getActiveUsers(Pageable pageable) {
-        return PageResponse.from(repo.findByIsActiveTrue(pageable)
-                .map(UserMapper::fromEntity));
+        return toUserPageResponse(repo.findActiveIds(pageable), pageable);
     }
 
     @Override
@@ -144,6 +157,7 @@ public class UserServiceImpl implements UserService {
             if (!request.isActive()) {
                 user.setTokenVersion(user.getTokenVersion() + 1);
                 refreshTokenService.revokeAllRefreshTokens(id);
+                evictAuthUser(user.getUsername());
             }
         }
         if (request.roleIds() != null) {
@@ -154,6 +168,7 @@ public class UserServiceImpl implements UserService {
             user.setRoles(roles);
             user.setTokenVersion(user.getTokenVersion() + 1);
             refreshTokenService.revokeAllRefreshTokens(id);
+            evictAuthUser(user.getUsername());
         }
         return UserMapper.fromEntity(user);
     }
@@ -223,6 +238,7 @@ public class UserServiceImpl implements UserService {
 
         refreshTokenService
                 .revokeAllRefreshTokens(id);
+        evictAuthUser(user.getUsername());
     }
 
     @Override
@@ -259,6 +275,7 @@ public class UserServiceImpl implements UserService {
         user.setActive(false);
         user.setTokenVersion(user.getTokenVersion() + 1);
         refreshTokenService.revokeAllRefreshTokens(id);
+        evictAuthUser(user.getUsername());
     }
 
     private void requireAnotherAdmin(User user) {
@@ -304,8 +321,21 @@ public class UserServiceImpl implements UserService {
                 // Keep raw input for partial/non-Vietnamese phone search.
             }
         }
-        return PageResponse.from(repo.findByNameOrPhone(searchName, searchPhone, pageable)
-                .map(UserMapper::fromEntity));
+        return toUserPageResponse(repo.findIdsByNameOrPhone(searchName, searchPhone, pageable), pageable);
+    }
+
+    private PageResponse<UserResponse> toUserPageResponse(org.springframework.data.domain.Page<Integer> idPage, Pageable pageable) {
+        if (idPage.isEmpty()) {
+            return PageResponse.from(new org.springframework.data.domain.PageImpl<>(List.of(), pageable, idPage.getTotalElements()));
+        }
+        java.util.Map<Integer, User> byId = repo.findWithDetailsByIdIn(idPage.getContent()).stream()
+                .collect(java.util.stream.Collectors.toMap(User::getId, u -> u));
+        List<UserResponse> content = idPage.getContent().stream()
+                .map(byId::get)
+                .filter(java.util.Objects::nonNull)
+                .map(UserMapper::fromEntity)
+                .toList();
+        return PageResponse.from(new org.springframework.data.domain.PageImpl<>(content, pageable, idPage.getTotalElements()));
     }
 
     private String cleanSearch(String value) {

@@ -1,0 +1,45 @@
+=== QUERY 1: ID ONLY ===
+                                                                   QUERY PLAN                                                                   
+------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=6.94..16.38 rows=10 width=4) (actual time=1.015..1.037 rows=10 loops=1)
+   Buffers: shared hit=11 read=2
+   InitPlan 1
+     ->  Limit  (cost=0.00..6.65 rows=1 width=4) (actual time=0.019..0.021 rows=1 loops=1)
+           Buffers: shared hit=2
+           ->  Seq Scan on users  (cost=0.00..6.65 rows=1 width=4) (actual time=0.019..0.020 rows=1 loops=1)
+                 Filter: ((username)::text = 'perf_user_001'::text)
+                 Rows Removed by Filter: 14
+                 Buffers: shared hit=2
+   ->  Index Only Scan using idx_orders_user_id_desc on orders o  (cost=0.29..56.97 rows=60 width=4) (actual time=1.013..1.032 rows=10 loops=1)
+         Index Cond: (user_id = (InitPlan 1).col1)
+         Heap Fetches: 10
+         Buffers: shared hit=11 read=2
+ Planning:
+   Buffers: shared hit=237
+ Planning Time: 0.789 ms
+ Execution Time: 1.076 ms
+(17 rows)
+
+
+=== QUERY 2: SELECT * ===
+                                                                  QUERY PLAN                                                                  
+----------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=6.94..44.17 rows=10 width=228) (actual time=0.057..0.083 rows=10 loops=1)
+   Buffers: shared hit=12
+   InitPlan 1
+     ->  Limit  (cost=0.00..6.65 rows=1 width=4) (actual time=0.019..0.020 rows=1 loops=1)
+           Buffers: shared hit=2
+           ->  Seq Scan on users  (cost=0.00..6.65 rows=1 width=4) (actual time=0.018..0.019 rows=1 loops=1)
+                 Filter: ((username)::text = 'perf_user_001'::text)
+                 Rows Removed by Filter: 14
+                 Buffers: shared hit=2
+   ->  Index Scan using idx_orders_user_id_desc on orders o  (cost=0.29..223.69 rows=60 width=228) (actual time=0.056..0.080 rows=10 loops=1)
+         Index Cond: (user_id = (InitPlan 1).col1)
+         Buffers: shared hit=12
+ Planning:
+   Buffers: shared hit=296
+ Planning Time: 0.961 ms
+ Execution Time: 0.131 ms
+(16 rows)
+
+

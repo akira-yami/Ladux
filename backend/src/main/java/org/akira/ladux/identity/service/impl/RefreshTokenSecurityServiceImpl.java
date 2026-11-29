@@ -4,6 +4,9 @@ import lombok.RequiredArgsConstructor;
 import org.akira.ladux.identity.repository.RefreshTokenRepository;
 import org.akira.ladux.identity.repository.UserRepository;
 import org.akira.ladux.identity.service.RefreshTokenSecurityService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.Cache;
+import org.springframework.cache.CacheManager;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,6 +17,9 @@ public class RefreshTokenSecurityServiceImpl implements RefreshTokenSecurityServ
     private final RefreshTokenRepository refreshTokenRepository;
     private final UserRepository userRepository;
 
+    @Autowired(required = false)
+    private CacheManager cacheManager;
+
     @Override
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void handleReuse(String familyId, Integer userId) {
@@ -21,5 +27,13 @@ public class RefreshTokenSecurityServiceImpl implements RefreshTokenSecurityServ
             refreshTokenRepository.revokeFamily(familyId);
         }
         userRepository.incrementTokenVersion(userId);
+        if (cacheManager != null && userId != null) {
+            userRepository.findById(userId).ifPresent(user -> {
+                Cache cache = cacheManager.getCache("authUsers");
+                if (cache != null) {
+                    cache.evict(user.getUsername());
+                }
+            });
+        }
     }
 }

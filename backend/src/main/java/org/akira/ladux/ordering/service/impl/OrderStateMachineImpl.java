@@ -56,6 +56,9 @@ public class OrderStateMachineImpl implements OrderStateMachine {
     @org.springframework.beans.factory.annotation.Value("${ladux.order-expiration.grace-seconds:300}")
     private long expirationGraceSeconds = 300;
 
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private org.springframework.cache.CacheManager cacheManager;
+
     @Override
     @Transactional
     @Caching(evict = {
@@ -140,25 +143,29 @@ public class OrderStateMachineImpl implements OrderStateMachine {
     @Override
     @Scheduled(fixedDelayString = "${ladux.order-expiration.fixed-delay-ms:60000}")
     @SchedulerLock(name = "expirePendingOrdersLock", lockAtMostFor = "10m", lockAtLeastFor = "1m")
-    @Caching(evict = {
-
-            @CacheEvict(value = "orders", allEntries = true),
-            @CacheEvict(value = "orderHistories", allEntries = true),
-            @CacheEvict(value = "products", allEntries = true),
-            @CacheEvict(value = "coupons", allEntries = true)
-    })
     // Job dinh ky (mac dinh 60s): huy don PENDING qua paymentExpiresAt. ShedLock chan chay trung khi scale ngang.
     public void expirePendingOrders() {
         // Grace period: IPN VNPay co the den tre vai phut sau han; huy ngay se ep hoan tien thu cong.
         Instant cutoff = Instant.now().minusSeconds(Math.max(0, expirationGraceSeconds));
         List<Integer> expiredIds = orderRepository.findExpiredOrderIds(OrderStatus.PENDING, cutoff,
                 org.springframework.data.domain.PageRequest.of(0, 50));
+        int expiredCount = 0;
         for (Integer orderId : expiredIds) {
             try {
-                expirationWorker.expireIfStillPending(orderId, cutoff);
+                if (expirationWorker.expireIfStillPending(orderId, cutoff)) {
+                    expiredCount++;
+                }
             } catch (RuntimeException exception) {
                 // Mot don loi (vd: du lieu kho bat thuong) khong duoc chan viec giai phong kho cua cac don khac.
                 log.error("Failed to expire order {} ({})", orderId, exception.getClass().getSimpleName(), exception);
+            }
+        }
+        if (expiredCount > 0 && cacheManager != null) {
+            for (String cacheName : List.of("orders", "orderHistories", "products", "coupons", "discovery", "smartfit")) {
+                org.springframework.cache.Cache cache = cacheManager.getCache(cacheName);
+                if (cache != null) {
+                    cache.clear();
+                }
             }
         }
     }

@@ -24,6 +24,7 @@ import org.akira.ladux.catalog.repository.ProductRepository;
 import org.akira.ladux.catalog.repository.SmartFitCatalogRepository;
 import org.akira.ladux.catalog.service.PricingService;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -44,6 +45,7 @@ public class SmartFitService {
     @Value("${app.base-url:}")
     private String baseUrl;
 
+    @Cacheable(value = "smartfit", key = "#request.toString()")
     public SmartFitResponse recommend(SmartFitRequest request) {
         Weights weights = switch (request.priority()) {
             case PERFORMANCE -> new Weights(50, 15, 25, 10);

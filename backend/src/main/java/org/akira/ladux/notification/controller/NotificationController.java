@@ -15,30 +15,33 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class NotificationController {
 
+    private static final int MAX_PAGE_SIZE = 50;
+
     private final NotificationService notificationService;
+
+    private Pageable cappedPageable(int page, int size) {
+        return PageRequest.of(Math.max(0, page), Math.min(Math.max(1, size), MAX_PAGE_SIZE));
+    }
 
     @GetMapping("/api/v1/notifications")
     public ResponseEntity<PageResponse<NotificationResponse>> getAllNotifications(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
-        Pageable pageable = PageRequest.of(page, size);
-        return ResponseEntity.ok(notificationService.getAllNotifications(pageable));
+        return ResponseEntity.ok(notificationService.getAllNotifications(cappedPageable(page, size)));
     }
 
     @GetMapping("/api/v1/notifications/unread")
     public ResponseEntity<PageResponse<NotificationResponse>> getAllUnReadNotifications(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
-        Pageable pageable = PageRequest.of(page, size);
-        return ResponseEntity.ok(notificationService.getAllUnReadNotifications(pageable));
+        return ResponseEntity.ok(notificationService.getAllUnReadNotifications(cappedPageable(page, size)));
     }
 
     @GetMapping("/api/v1/notifications/read")
     public ResponseEntity<PageResponse<NotificationResponse>> getAllReadNotifications(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
-        Pageable pageable = PageRequest.of(page, size);
-        return ResponseEntity.ok(notificationService.getAllReadNotifications(pageable));
+        return ResponseEntity.ok(notificationService.getAllReadNotifications(cappedPageable(page, size)));
     }
 
     @GetMapping("/api/v1/notifications/unread-count")

@@ -49,9 +49,7 @@ public final class ProductMapper {
 
     public static ProductResponse fromEntity(Product product) {
         if (product == null) return null;
-        return response(product, false, product.getReviews() == null ? 0.0 : product.getReviews().stream()
-                .mapToInt(review -> review.getRating()).average().orElse(0.0),
-                product.getReviews() == null ? 0L : product.getReviews().size());
+        return response(product, false, product.getAvgRating(), product.getReviewCount());
     }
 
     /** Admin/list mapping voi rating da tong hop san (khong tai toan bo Review entity cua moi san pham). */

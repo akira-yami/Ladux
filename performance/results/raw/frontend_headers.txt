@@ -1,0 +1,47 @@
+=== INDEX HTML ===
+URL: http://localhost:5173/
+Status: 200
+TransferredBytes: 964
+Server: nginx/1.30.8
+Date: Sun, 29 Nov 2026 18:40:34 GMT
+Content-Type: text/html
+Content-Length: 964
+Last-Modified: Sun, 29 Nov 2026 18:38:40 GMT
+Connection: close
+ETag: "6b0c7130-3c4"
+Cache-Control: no-cache
+Accept-Ranges: bytes
+
+=== MAIN JS BUNDLE ===
+URL: http://localhost:5173/assets/index-CjnrO7ib.js
+Status: 200
+TransferredBytes: 157362
+Server: nginx/1.30.8
+Date: Sun, 29 Nov 2026 18:40:34 GMT
+Content-Type: application/javascript
+Last-Modified: Sun, 29 Nov 2026 18:38:40 GMT
+Transfer-Encoding: chunked
+Connection: close
+Vary: Accept-Encoding
+ETag: W/"6b0c7130-79925"
+Expires: Mon, 29 Nov 2027 18:40:34 GMT
+Cache-Control: max-age=31536000
+Cache-Control: public, immutable
+Content-Encoding: gzip
+
+=== MAIN CSS BUNDLE ===
+URL: http://localhost:5173/assets/index-JBRa5zSm.css
+Status: 200
+TransferredBytes: 27828
+Server: nginx/1.30.8
+Date: Sun, 29 Nov 2026 18:40:34 GMT
+Content-Type: text/css
+Last-Modified: Sun, 29 Nov 2026 18:38:40 GMT
+Transfer-Encoding: chunked
+Connection: close
+Vary: Accept-Encoding
+ETag: W/"6b0c7130-28277"
+Expires: Mon, 29 Nov 2027 18:40:34 GMT
+Cache-Control: max-age=31536000
+Cache-Control: public, immutable
+Content-Encoding: gzip

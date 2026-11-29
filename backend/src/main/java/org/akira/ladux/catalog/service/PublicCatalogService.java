@@ -27,6 +27,7 @@ public class PublicCatalogService {
     private final ProductRepository products;
     private final org.akira.ladux.catalog.repository.ProductVariantRepository variants;
 
+    @Cacheable(value = "products", key = "'public:search:' + #filter.toString() + ':' + #page.pageNumber + ':' + #page.pageSize + ':' + #page.sort")
     public PageResponse<ProductResponse> search(PublicCatalogFilter filter, Pageable page) {
         var ids = catalog.search(filter, page);
         if (ids.isEmpty()) return PageResponse.from(new PageImpl<>(List.of(), page, ids.getTotalElements()));
@@ -41,6 +42,7 @@ public class PublicCatalogService {
         return PageResponse.from(new PageImpl<>(content, page, ids.getTotalElements()));
     }
 
+    @Cacheable(value = "products", key = "'public:detail:' + #id")
     public ProductResponse detail(int id) {
         Product product = products.findById(id).filter(p -> p.isActive() && p.getCategory().isActive()
                 && p.getVariants().stream().anyMatch(v -> v.isActive()))
@@ -52,6 +54,7 @@ public class PublicCatalogService {
     @Cacheable(value = "products", key = "'public:facets:v1'")
     public CatalogFacetsResponse facets() { return catalog.facets(); }
 
+    @Cacheable(value = "products", key = "'public:variant:' + #id")
     public org.akira.ladux.catalog.dto.response.ProductVariantResponse variant(int id) {
         return variants.findById(id).filter(v -> v.isActive() && v.getProduct().isActive()
                         && v.getProduct().getCategory().isActive())

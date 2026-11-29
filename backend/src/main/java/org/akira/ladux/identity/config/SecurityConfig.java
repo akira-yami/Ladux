@@ -125,7 +125,7 @@ public class SecurityConfig {
                                 "/api/v1/reviews", "/api/v1/reviews/**",
                                 "/api/v1/discovery/**"
                         ).permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/v1/chatbot/**", "/api/v1/smartfit/recommend").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/chatbot/**", "/api/v1/smartfit/recommend", "/api/v1/contact").permitAll()
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .requestMatchers("/actuator/health/**", "/actuator/info").permitAll()
                         .requestMatchers("/actuator/**").hasRole("ADMIN")
